@@ -20,6 +20,14 @@
     {
       "id": "tutor",
       "manifest": "https://muk-labs.github.io/Tutor/portal/metadata.json"
+    },
+    {
+      "id": "sound2midi",
+      "manifest": "https://muk-labs.github.io/sound2midi/portal/metadata.json"
+    },
+    {
+      "id": "virtualface",
+      "manifest": "https://muk-labs.github.io/VirtualFace/portal/metadata.json"
     }
   ]
 }

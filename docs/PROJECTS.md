@@ -85,12 +85,14 @@ A host's frame restrictions can block a preview, so always retain the full proje
 
 ## Registered collection
 
-Display order, as edited on 16 September 2026:
+Display order follows the registry.
 
 1. **PianoRules** owns its metadata, SVG and silent chord-pattern sketch in [PianoRules/portal](https://github.com/MUK-research/PianoRules/tree/main/portal).
 2. **Tesserakt 2.0** owns its metadata, four-colour SVG and interactive tesseract sketch in [TesserAkt/portal](https://github.com/AdrianArtacho/TesserAkt/tree/main/portal). Its Pages artifact publishes `portal/` and the full presentation at `site/`.
 3. **Expressive Performance Lab** owns its metadata, RGB feature-curve SVG and interactive phrase/Worm sketch in [Klavier/portal](https://github.com/MUK-research/Klavier/tree/main/portal). Its `learning` category and `Performance` tag place it in both filters; the full MIDI app is unchanged.
 4. **Stargaze** owns its metadata, celestial/gaze SVG and silent path sketch in [Stargaze/portal](https://github.com/MUK-research/Stargaze/tree/main/portal). It is a `performance` prototype. The embedded sketch uses neither a camera nor MIDI; the full gaze-controlled instrument opens separately.
 5. **Tutor** owns its metadata, SVG and interactive axis sketch in [Tutor/portal](https://github.com/MUK-research/Tutor/tree/main/portal). Its Pages workflow explicitly copies this folder into the public artifact.
+6. [**sound2midi**](https://github.com/MUK-Labs/sound2midi/tree/main/portal) illustrates pitch detection with a silent piano roll and a sensitivity slider.
+7. [**VirtualFace**](https://github.com/MUK-Labs/VirtualFace/tree/main/portal) offers fifteen tuning ratios from the Stamm manual and compares them with equal temperament. Its `Learning` tag also places the instrument in the Learning filter.
 
-The central registry contains only these five manifest URLs and IDs. 440 Hz is not listed, and its repository was not changed. Update content in the project's folder, let that project's Pages deployment complete, then reload the portal. No central content copy or rebuild is required for a metadata change, subject to the source host's cache. Registry changes themselves are automatically built and deployed from this repository.
+The central registry contains only manifest URLs and IDs. 440 Hz is not listed, and its repository was not changed. Update content in the project's folder, let that project's Pages deployment complete, then reload the portal. No central content copy or rebuild is required for a metadata change, subject to the source host's cache. Registry changes themselves are automatically built and deployed from this repository.
