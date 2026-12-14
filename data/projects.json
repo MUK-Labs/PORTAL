@@ -28,6 +28,10 @@
     {
       "id": "virtualface",
       "manifest": "https://muk-labs.github.io/VirtualFace/portal/metadata.json"
+    },
+    {
+      "id": "salta",
+      "manifest": "https://muk-labs.github.io/saltaR/portal/metadata.json"
     }
   ]
 }

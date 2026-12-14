@@ -32,6 +32,7 @@ A project may also include a `portal/README.md` for maintenance notes. The centr
 - [Tutor presentation layer](https://github.com/MUK-research/Tutor/tree/main/portal): move dynamics, onset timing and duration sliders to explore the feedback cube. The project credits include Jura Margulis's original idea.
 - [sound2midi](https://github.com/MUK-Labs/sound2midi/tree/main/portal) shows how sensitivity affects the notes detected in a simulated phrase.
 - [VirtualFace](https://github.com/MUK-Labs/VirtualFace/tree/main/portal) lets visitors compare pitches from the Stamm manual with equal temperament. It appears under both Performance and Learning.
+- [SALTA](https://github.com/MUK-Labs/saltaR/tree/main/portal) introduces multimodal performance documentation. Explore one simulated piano take through video frames, audio, MIDI and acceleration. **Open project** launches saltaR, the browser recorder.
 
 The previews are explicitly illustrative: they are not a recording, measurement or a second copy of the full MIDI engine. **Load interactive preview** creates an opaque-origin `sandbox="allow-scripts"` iframe only after a click. No hardware permission, same-origin access, automatic audio, top navigation or popups are granted. Full applications open through **Open project**. The parent validates resize/ready messages against the iframe window and random token, and reports previews that do not signal readiness.
 

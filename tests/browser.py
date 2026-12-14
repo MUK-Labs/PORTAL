@@ -20,7 +20,7 @@ REGISTRY=json.loads((ROOT/'data/projects.json').read_text())
 ENTRIES=[e for e in REGISTRY['projects'] if e.get('enabled') is not False]
 IDS=[e['id'] for e in ENTRIES]
 COUNT=len(IDS)
-NAMES={'pianorules':'PianoRules','tesserakt':'Tesserakt 2.0','klavier':'Expressive Performance Lab','stargaze':'Stargaze','tutor':'Tutor','virtualface':'VirtualFace'}
+NAMES={'pianorules':'PianoRules','tesserakt':'Tesserakt 2.0','klavier':'Expressive Performance Lab','stargaze':'Stargaze','tutor':'Tutor','virtualface':'VirtualFace','salta':'SALTA'}
 
 def fixture(entry,url):
     name=NAMES.get(entry['id'],entry['id'])
@@ -147,7 +147,7 @@ with tempfile.TemporaryDirectory() as temp:
         # No mocked manifests, thumbnails or HTML in this integration check.
         context=browser.new_context(viewport={'width':1440,'height':1000})
         page=context.new_page();watch(page)
-        page.add_init_script("if(/\\/(Klavier|Stargaze|sound2midi|VirtualFace)\\/portal\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
+        page.add_init_script("if(/\\/(Klavier|Stargaze|sound2midi|VirtualFace|saltaR)\\/portal\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
         page.goto(url)
         expect(page.locator('.project-card[data-source="manifest"]')).to_have_count(COUNT,timeout=15000)
         expect(page.locator('#project-count')).to_have_text(f'{COUNT:02d} projects')
@@ -223,7 +223,7 @@ with tempfile.TemporaryDirectory() as temp:
                     page.screenshot(path=str(OUTPUT/'stargaze-mobile-preview.png'),full_page=True)
                     page.set_viewport_size({'width':1440,'height':1000})
                     page.get_by_role('button',name='Enable generative graphics',exact=True).click();card.scroll_into_view_if_needed()
-                elif name in ('sound2midi','virtualface'):
+                elif name in ('sound2midi','virtualface','salta'):
                     card.locator('iframe').scroll_into_view_if_needed()
                     expect(frame.locator('main')).to_be_in_viewport(ratio=.99)
                     expect(card.locator('a',has_text='Open project')).to_have_attribute('href',urljoin(entry['manifest'],'../'))
@@ -243,12 +243,28 @@ with tempfile.TemporaryDirectory() as temp:
                         frame.get_by_role('button',name='Resume',exact=True).press('Enter')
                         expect(frame.locator('body')).to_have_attribute('data-running','true')
                         expect(cursor).to_have_css('animation-play-state','running')
-                    else:
+                    elif name=='virtualface':
                         frame.get_by_role('button',name='E 5/4',exact=True).press('Enter')
                         expect(frame.locator('#offset')).to_have_text('-13.7 cents')
                         frame.get_by_role('button',name='G 3/2',exact=True).press('Enter')
                         expect(frame.locator('#pitch')).to_have_text('G4 · 392.44 Hz')
                         expect(frame.locator('#offset')).to_have_text('+2.0 cents')
+                    elif name=='salta':
+                        slider=frame.get_by_role('slider',name='Time in take')
+                        slider.press('Home')
+                        expect(frame.locator('#midi')).to_have_text('Rest')
+                        expect(frame.locator('#audio')).to_have_text('0% level')
+                        sensor_start=frame.locator('#sensor').inner_text()
+                        slider.fill('1')
+                        expect(frame.locator('#sensor')).not_to_have_text(sensor_start)
+                        expect(frame.locator('#audio')).not_to_have_text('0% level')
+                        expect(frame.locator('#video')).to_have_text('Leaning')
+                        expect(frame.locator('#midi')).to_have_text('C4 E4 G4')
+                        expect(frame.locator('#film .current')).to_have_count(1)
+                        frame.get_by_role('button',name='Next onset').press('Enter')
+                        expect(frame.locator('#time')).to_have_text('2.00 s')
+                        expect(frame.locator('#midi')).to_have_text('F4')
+                        expect(frame.locator('#video')).to_have_text('Reaching')
                     assert frame.locator('body').evaluate('()=>window.__previewHardwareRequests')==0
                     page.set_viewport_size({'width':390,'height':844})
                     card.locator('iframe').scroll_into_view_if_needed()
@@ -269,7 +285,7 @@ with tempfile.TemporaryDirectory() as temp:
         page.screenshot(path=str(OUTPUT/'mobile.png'),full_page=True)
         assert not errors,errors
         (OUTPUT/'summary.json').write_text(json.dumps({'passed':True,'project_ids':IDS,'count':COUNT,'page_errors':errors,
-            'checks':['public manifests and thumbnails','registry order and numbering','sandboxed previews','Stargaze keyboard and pause controls','sound2midi sensitivity and motion','VirtualFace pitch variants','desktop/mobile','opt-in microphone','filters and Vienna events']},indent=2)+'\n')
+            'checks':['public manifests and thumbnails','registry order and numbering','sandboxed previews','Stargaze keyboard and pause controls','sound2midi sensitivity and motion','VirtualFace pitch variants','SALTA multimodal timeline','desktop/mobile','opt-in microphone','filters and Vienna events']},indent=2)+'\n')
         context.close();browser.close()
     server.shutdown()
 print(f'PASS: {COUNT} live project-owned cards in registry order {IDS}; sandboxed sketches; desktop/mobile; keyboard and motion controls; microphone opt-in/stop/denial; reduced motion; disabled storage; safe metadata; category filters and Vienna events.')
