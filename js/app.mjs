@@ -130,7 +130,7 @@ async function loadProjects(){
           details.profile=safeURL(entry.platform.profile,registryURL);
           if(typeof entry.platform.description==='string')details.description=entry.platform.description;
         }
-        return {...p,...details,documentation:safeURL(raw.documentation,manifest),source:'manifest'};
+        return {...p,...details,documentation:safeURL(entry.documentation || raw.documentation,manifest),source:'manifest'};
       }catch(error){console.info(`[portal] ${entry.id}: ${error.message}`);}
       failures.push(entry);
       try{return {...normaliseProject(entry.fallback,registryURL,entry.id),...details,source:'fallback'};}catch{return null;}

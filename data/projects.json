@@ -44,6 +44,7 @@
     },
     {
       "id": "stargaze",
+      "documentation": "https://github.com/MUK-Labs/Stargaze/tree/main/docs",
       "manifest": "https://muk-labs.github.io/Stargaze/portal/metadata.json",
       "uses": [],
       "setup": "Browser · Mouse or webcam gaze control · MIDI for piano playback",
