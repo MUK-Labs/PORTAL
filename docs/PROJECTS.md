@@ -39,7 +39,7 @@ Replace the template's title, description, image, people and links. Adapt the se
 
 Required: `title`, plus at least one of `project` or `repository`. Everything else is optional. Version 1 is supported; omit `version` for compatibility with the original proposal. `subtitle` is accepted for `description`, and `portal` as an alias for `embed`. An embed may also be an object with a `src` property. People and documentation links appear on cards when provided.
 
-Current filters are `performance` and `learning`; other categories remain visible under All projects. Matching tags also qualify a card for a filter. Text is plain text, not HTML or Markdown. Relative URLs resolve beside the manifest, never beside the central portal. Links must use HTTPS (localhost HTTP is allowed for development). Thumbnail images may be SVG, WebP, PNG or JPEG.
+Use filters include `performance`, `learning`, `composition` and `analysis`. The registry can supplement the manifest with a `uses` array and a plain-text `setup` note. Select All uses to see every project. Matching tags also qualify a card for a filter. Text is plain text, not HTML or Markdown. Relative URLs resolve beside the manifest, never beside the central portal. Links must use HTTPS (localhost HTTP is allowed for development). Thumbnail images may be SVG, WebP, PNG or JPEG.
 
 ## 3. Central registry and automatic publishing
 
@@ -62,9 +62,9 @@ The manifest server must permit public cross-origin reads, for example `Access-C
 
 ## 4. Interactive previews
 
-A preview is fetched only after **Load interactive preview** is clicked. Keep it compact, responsive and silent. Full hardware/MIDI applications belong behind Open project, outside the frame.
+A preview is fetched only after **Try demo** is clicked. Keep it compact, responsive and silent. Full hardware/MIDI applications belong behind Open project, outside the frame.
 
-The iframe has `sandbox="allow-scripts"` only. It has an opaque origin even when the project and portal share a `muk-research.github.io` host. Do not add `allow-same-origin`. Camera, microphone, MIDI, geolocation and autoplay are denied; popups, forms and top navigation are not enabled. Prefer inline CSS/classic JavaScript; module imports, storage and fetches that assume a normal origin may fail. The main portal's opt-in microphone is separate and never delegated to these frames.
+The iframe has `sandbox="allow-scripts"` only. It has an opaque origin even when the project and portal share a `muk-labs.github.io` host. Do not add `allow-same-origin`. Camera, microphone, MIDI, geolocation and autoplay are denied; popups, forms and top navigation are not enabled. Prefer inline CSS/classic JavaScript; module imports, storage and fetches that assume a normal origin may fail. The main portal's opt-in microphone is separate and never delegated to these frames.
 
 The portal adds `prlToken`, `motion=on|off` and `embed=1` query parameters. A ready signal lets it distinguish an initialized sketch from a blank/blocked page:
 
@@ -96,4 +96,4 @@ Display order follows the registry.
 7. [**VirtualFace**](https://github.com/MUK-Labs/VirtualFace/tree/main/portal) offers fifteen tuning ratios from the Stamm manual and compares them with equal temperament. Its `Learning` tag also places the instrument in the Learning filter.
 8. [**SALTA**](https://github.com/MUK-Labs/saltaR/tree/main/portal) presents multimodal performance documentation through the saltaR recorder. Its silent preview uses a simulated take to compare video, audio, MIDI and acceleration at a chosen time. **Documentation** opens the [SALTA user guide](https://salta.mdw.ac.at/docs/).
 
-The central registry contains only manifest URLs and IDs. 440 Hz is not listed, and its repository was not changed. Update content in the project's folder, let that project's Pages deployment complete, then reload the portal. No central content copy or rebuild is required for a metadata change, subject to the source host's cache. Registry changes themselves are automatically built and deployed from this repository.
+The central registry contains manifest URLs, IDs and optional editorial fields. For related studies, set `research` to an array of research article IDs, `role` to the person’s contribution and `collaborator` to the ID of their profile link in that article. Link back with `#tool-<id>` to reveal the tool even when filtered out. 440 Hz is not listed, and its repository was not changed. Update content in the project's folder, let that project's Pages deployment complete, then reload the portal. No central content copy or rebuild is required for a metadata change, subject to the source host's cache. Registry changes themselves are automatically built and deployed from this repository.

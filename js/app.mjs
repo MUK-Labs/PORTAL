@@ -1,9 +1,10 @@
-import { fetchJSON, normaliseProject, normaliseEvents, safeURL, selectEvents, eventState, eventTimeLabel, viennaFormat } from './core.mjs';
+import { fetchJSON, normaliseProject, safeURL } from './core.mjs';
 import { mountField } from './field.mjs';
 const $ = selector => document.querySelector(selector);
 const base = new URL('../', import.meta.url);
 const registryURL = new URL('data/projects.json', base);
-let projects = [], filter = 'all', events = [], eventView = 'upcoming';
+let projects = [];
+let selectedUse='all';
 const frames = new Map();
 let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { const p=localStorage.getItem('prl:motion'); if(p!==null)motion=p==='on'; } catch {}
@@ -11,21 +12,25 @@ const element = (tag, className, content) => { const node=document.createElement
 function link(label, href, className='text-link') { const a=element('a',className,label);a.href=href;return a; }
 function message(host, title, copy) { host.replaceChildren();const p=element('p','empty-state');if(title)p.append(element('strong','',title));p.append(document.createTextNode(copy));host.append(p);return p; }
 function notifyFrames() {
-  for (const [frame, record] of frames) frame.contentWindow?.postMessage({type:'prl:visibility',token:record.token,active:record.visible&&!document.hidden&&motion},'*');
+  for (const [frame, record] of frames) {
+    const rect=frame.getBoundingClientRect();
+    const visible=rect.bottom>0 && rect.top<innerHeight && rect.right>0 && rect.left<innerWidth;
+    frame.contentWindow?.postMessage({type:'prl:visibility',token:record.token,active:visible&&!document.hidden&&motion},'*');
+  }
 }
 window.addEventListener('prl:motion', e=>{motion=e.detail.running;notifyFrames();});
-document.addEventListener('visibilitychange',()=>{notifyFrames();if(!document.hidden)renderEvents();});
+document.addEventListener('visibilitychange',notifyFrames);
 window.addEventListener('message',e=>{
   for(const [frame,record] of frames){
     if(e.source!==frame.contentWindow||e.data?.token!==record.token)continue;
-    if(e.data.type==='prl:ready'){clearTimeout(record.timer);record.note.textContent='Interactive sketch supplied by the project. Open the full app above for MIDI and audio.';}
+    if(e.data.type==='prl:ready'){clearTimeout(record.timer);record.note.textContent='Interactive sketch supplied by the project. Open the full project above to use your equipment.';}
     if(e.data.type==='prl:resize'&&Number.isFinite(e.data.height))frame.style.height=`${Math.max(180,Math.min(520,e.data.height))}px`;
   }
 });
 function destroyFrames(){for(const [frame,r] of frames){r.observer.disconnect();clearTimeout(r.timer);frame.remove();}frames.clear();}
 function togglePreview(project, card, button) {
   const existing=card.querySelector('.embed-region');
-  if(existing){const frame=existing.querySelector('iframe');frames.get(frame)?.observer.disconnect();clearTimeout(frames.get(frame)?.timer);frames.delete(frame);existing.remove();button.textContent='Load interactive preview ▷';button.setAttribute('aria-expanded','false');return;}
+  if(existing){const frame=existing.querySelector('iframe');frames.get(frame)?.observer.disconnect();clearTimeout(frames.get(frame)?.timer);frames.delete(frame);existing.remove();button.textContent=project.platform?'Piano demo ▷':'Try demo ▷';button.setAttribute('aria-expanded','false');return;}
   const region=element('div','embed-region'), frame=document.createElement('iframe');
   const token=crypto.randomUUID(), url=new URL(project.embed);
   url.searchParams.set('prlToken',token);url.searchParams.set('motion',motion?'on':'off');url.searchParams.set('embed','1');
@@ -34,33 +39,70 @@ function togglePreview(project, card, button) {
   frame.setAttribute('sandbox','allow-scripts');
   frame.setAttribute('allow',"camera 'none'; microphone 'none'; geolocation 'none'; midi 'none'; autoplay 'none'");
   frame.referrerPolicy='no-referrer';frame.loading='lazy';frame.src=url.href;
-  const observer=new IntersectionObserver(entries=>{const record=frames.get(frame);if(record){record.visible=entries[0].isIntersecting;notifyFrames();}},{threshold:.01});
+  const observer=new IntersectionObserver(notifyFrames);
   const note=element('p','','Loading the project preview…');
-  const timer=setTimeout(()=>{note.textContent='No ready signal from this preview. If it is blank, use Open project above.';},10000);
-  frames.set(frame,{token,observer,visible:true,note,timer});observer.observe(frame);frame.addEventListener('load',notifyFrames);
+  const timer=setTimeout(()=>{note.textContent='No ready signal from this preview. If it is blank, open the full project above.';},10000);
+  frames.set(frame,{token,observer,note,timer});observer.observe(frame);frame.addEventListener('load',notifyFrames);
   region.append(frame,note);
-  card.append(region);button.textContent='Close preview ×';button.setAttribute('aria-expanded','true');
+  card.append(region);
+  region.scrollIntoView({block:"nearest",behavior:motion?"smooth":"instant"});
+  button.textContent='Close preview ×';button.setAttribute('aria-expanded','true');
 }
 function renderProjects() {
   destroyFrames();
   const grid=$('#projects-grid');grid.replaceChildren();
-  const shown=projects.filter(p=>filter==='all'||p.category.toLowerCase()===filter||p.tags.some(t=>t.toLowerCase()===filter));
-  $('#project-count').textContent=`${String(shown.length).padStart(2,'0')} projects`;
+  const shown=projects.filter(p=>{
+    const uses=[p.category,...p.tags,...p.uses].map(value=>value.toLowerCase());
+    return selectedUse==='all'||uses.includes(selectedUse);
+  });
+  $('#project-count').textContent=`${String(shown.length).padStart(2,'0')} result${shown.length===1?'':'s'}`;
   for(const p of shown){
-    const card=element('article','project-card');card.dataset.project=p.id;card.dataset.source=p.source||'manifest';
+    const card=element('article','project-card');card.id=`tool-${p.id}`;card.tabIndex=-1;card.dataset.project=p.id;card.dataset.source=p.source||'manifest';
     const visual=element('div','project-visual');
     if(p.preview){const img=document.createElement('img');img.src=p.preview;img.alt=p.previewAlt;img.width=600;img.height=380;img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});visual.append(img);}
     visual.append(element('span','project-number',`${String(projects.indexOf(p)+1).padStart(2,'0')} / EXPLORE`),element('span','project-format',p.format));
     const content=element('div','project-content');
-    content.append(element('p','project-category',p.category+(p.status?` / ${p.status}`:'')),element('h3','',p.title),element('p','project-summary',p.description));
-    const tags=element('div','project-tags');for(const t of p.tags)tags.append(element('span','',t));content.append(tags);
-    if(p.people.length)content.append(element('p','project-people',p.people.join(' · ')));
-    const actions=element('div','project-actions');actions.append(link('Open project ↗',p.project||p.repository));
-    if(p.repository&&p.repository!==p.project)actions.append(link('Source ↗',p.repository,'repo-link'));
-    if(p.documentation)actions.append(link('Documentation ↗',p.documentation,'repo-link'));
-    if(p.publication)actions.append(link('Publication ↗',p.publication,'repo-link'));
-    if(p.embed){const button=element('button','preview-toggle','Load interactive preview ▷');button.type='button';button.setAttribute('aria-expanded','false');button.addEventListener('click',()=>togglePreview(p,card,button));actions.append(button);}
-    content.append(actions);card.append(visual,content);grid.append(card);
+    const details=element('details','tool-details');
+    details.append(element('summary','','Details'));
+    const intro=p.intro||p.description.split(/(?<=[.!?])\s/)[0];
+    if(intro!==p.description)details.append(element('p','project-summary',p.description));
+    content.append(element('p','project-category',p.category+(p.status?` / ${p.status}`:'')),element('h3','',p.title),element('p','project-summary',intro));
+    const tags=element('div','project-tags');for(const t of p.tags)tags.append(element('span','',t));details.append(tags);
+    if(p.setup)details.append(element('p','project-setup',p.setup));
+    if(p.people.length){
+      const people=element('p','project-people');
+      for(const person of p.people){
+        if(p.collaborator==='margulis' && person==='Based on an idea by Jura Margulis')continue;
+        if(people.childNodes.length)people.append(' · ');
+        people.append(person==='Adrián Artacho'
+          ?link(person+' ↗',p.profile||'https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html','faculty')
+          :person);
+      }
+      details.append(people);
+    }
+    for(const id of p.research){
+      const study=document.getElementById(id);
+      const title=study?.closest('.area')?.querySelector('.area-title')||study?.querySelector('h2');
+      if(!title)continue;
+      const credit=element('p','research-credit');
+      const area=study.closest('.area');
+      const siblings=p.research.filter(key=>area?.contains(document.getElementById(key)));
+      const label=siblings.length>1?study.querySelector('h2').textContent:title.textContent;
+      credit.append(link('Related research · '+label+' →','#'+study.id));
+      const collaborator=document.getElementById(p.collaborator);
+      if(collaborator?.href && study.contains(collaborator))credit.append(element('br'),p.role+' · ',link(collaborator.textContent,collaborator.href));
+      const history=study.querySelector('.history');
+      if(history && [...history.querySelectorAll('a')].some(a=>a.hash==='#tool-'+p.id)){
+        credit.append(element('br'),link('Project history & Zenodo releases ↓','#'+history.id));
+      }
+      details.append(credit);
+    }
+    const actions=element('div','project-actions');actions.append(link(p.platform?'Open '+p.title+' ↗':'Open tool ↗',p.project||p.repository));
+    if(!p.platform&&p.repository&&p.repository!==p.project)details.append(link('Source ↗',p.repository,'repo-link'));
+    if(p.documentation)details.append(link('Documentation ↗',p.documentation,'repo-link'));
+    if(p.publication)details.append(link('Publication ↗',p.publication,'repo-link'));
+    if(p.embed){const button=element('button','preview-toggle',p.platform?'Piano demo ▷':'Try demo ▷');button.type='button';button.setAttribute('aria-expanded','false');button.addEventListener('click',()=>togglePreview(p,card,button));actions.prepend(button);}
+    content.append(actions,details);card.append(visual,content);addShareLink(card,actions,'tool');grid.append(card);
   }
   if(!shown.length)message(grid,'More explorations to come.','No projects match this filter yet.');
   grid.setAttribute('aria-busy','false');
@@ -74,16 +116,27 @@ async function loadProjects(){
     for(const e of active){if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(e.id)||ids.has(e.id))throw new Error('Project ids must be valid and unique');ids.add(e.id);}
     const failures=[];
     const resolved=await Promise.all(active.map(async entry=>{
+      const strings=value=>Array.isArray(value)?value.filter(item=>typeof item==='string'):[];
+      const details={intro:typeof entry.intro==='string'?entry.intro:'',role:entry.role||'Collaborator',research:strings([].concat(entry.research)),collaborator:entry.collaborator,uses:strings(entry.uses),setup:typeof entry.setup==='string'?entry.setup:''};
       const manifest=safeURL(entry.manifest,registryURL);
       if(manifest)try{
         const raw=await fetchJSON(manifest,{timeout:6500,maxBytes:65536});
         const p=normaliseProject(raw,manifest,entry.id);
-        return {...p,documentation:safeURL(raw.documentation,manifest),source:'manifest'};
+        // A recorder can supply a demo while its parent platform owns the workflow.
+        const platform=safeURL(entry.platform?.url,registryURL);
+        if(platform){
+          details.platform=true;
+          details.project=platform;
+          details.profile=safeURL(entry.platform.profile,registryURL);
+          if(typeof entry.platform.description==='string')details.description=entry.platform.description;
+        }
+        return {...p,...details,documentation:safeURL(raw.documentation,manifest),source:'manifest'};
       }catch(error){console.info(`[portal] ${entry.id}: ${error.message}`);}
       failures.push(entry);
-      try{return {...normaliseProject(entry.fallback,registryURL,entry.id),source:'fallback'};}catch{return null;}
+      try{return {...normaliseProject(entry.fallback,registryURL,entry.id),...details,source:'fallback'};}catch{return null;}
     }));
     projects=resolved.filter(Boolean);renderProjects();
+    if(location.hash.startsWith('#tool-'))navigate();
     if(!projects.length&&active.length)message(grid,'The collection is temporarily unavailable.','Please reload, or open the projects directly below.');
     if(failures.length){
       notice.hidden=false;notice.replaceChildren(document.createTextNode('Some project metadata could not be loaded. '));
@@ -91,36 +144,96 @@ async function loadProjects(){
     }
   }catch(error){message(grid,'The collection could not be loaded.','Please reload the page or open the source repository linked below.');grid.setAttribute('aria-busy','false');console.warn(error);}
 }
-function renderEvents(){
-  const host=$('#events-list');if(!host||host.getAttribute('aria-busy')==='true')return;
-  const shown=selectEvents(events,eventView);host.replaceChildren();
-  if(!shown.length){
-    const copy=eventView==='upcoming'?'New dates will appear here as they are announced. ':'There are no archived events in this feed yet.';
-    const p=message(host,eventView==='upcoming'?'A little quiet, for now.':'The story is just beginning.',copy);
-    if(eventView==='upcoming'&&selectEvents(events,'past').length){const b=element('button','','Explore the archive ↗');b.type='button';b.addEventListener('click',()=>setEventView('past'));p.append(b);}
+$('#filters').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-filter]');
+  if(!button)return;
+  selectedUse=button.dataset.filter;
+  button.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  renderProjects();
+});
+function revealLinkedTool(){
+  if(!location.hash.startsWith('#tool-'))return;
+  const id=location.hash.slice(6);
+  if(!projects.some(p=>p.id===id))return;
+  if(!document.getElementById('tool-'+id)){
+    selectedUse='all';
+    document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));
+    renderProjects();
+  }
+  const card=document.getElementById('tool-'+id);
+  card.querySelector('.preview-toggle[aria-expanded="false"]')?.click();
+  card.focus({preventScroll:true});
+  card.querySelector('h3').scrollIntoView({block:'start',behavior:'instant'});
+}
+function addShareLink(target,host,kind){
+  const button=element('button','share-link','Copy '+kind+' link');
+  button.type='button';
+  const label=button.textContent;
+  const name=target.querySelector('.area-title,h2,h3').textContent.trim();
+  button.setAttribute('aria-label',label+' for '+name);
+  const status=element('span','share-status');
+  status.setAttribute('role','status');
+  let timer;
+  button.addEventListener('click',async()=>{
+    const url=new URL(location.pathname,location.origin);
+    url.hash=target.id;
+    try{
+      await navigator.clipboard.writeText(url.href);
+      clearTimeout(timer);
+      status.textContent='Copied';
+      timer=setTimeout(()=>{status.textContent='';},2200);
+    }catch{
+      window.prompt('Copy this '+kind+' link',url.href);
+    }
+  });
+  const row=element('div','share-row');
+  row.append(button,status);
+  host.append(row);
+  return row;
+}
+for(const area of document.querySelectorAll('.area')){
+  area.tabIndex=-1;
+  const summary=area.querySelector('summary');
+  summary.after(addShareLink(area,area,'area'));
+  // Keep the address bar useful when visitors expand an area by hand.
+  summary.addEventListener('click',()=>{
+    const current=document.getElementById(location.hash.slice(1));
+    if(!area.open)history.replaceState(null,'','#'+area.id);
+    else if(area.contains(current))history.replaceState(null,'','#research');
+  });
+  for(const study of area.querySelectorAll('.research')){
+    study.tabIndex=-1;
+    addShareLink(study,study.querySelector('h2').parentElement,'project');
+  }
+}
+function navigate(){
+  const hash=location.hash;
+  const target=document.getElementById(hash.slice(1));
+  const tools=hash==='#projects'||hash.startsWith('#tool-');
+  $('#projects').hidden=!tools;
+  $('#research').hidden=tools;
+  for(const a of document.querySelectorAll('.switcher a')){
+    if(a.hash===(tools?'#projects':'#research'))a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+  }
+  if(hash.startsWith('#tool-')){
+    revealLinkedTool();
     return;
   }
-  for(const event of shown){
-    const row=element('article','event-row'), date=element('div','event-date');
-    const time=element('time','');time.dateTime=new Date(event.start).toISOString();time.append(element('strong','',viennaFormat(event.start,{day:'2-digit'})));date.append(time,element('span','',viennaFormat(event.start,{month:'short',year:'numeric'})));
-    const body=element('div','event-main'), state=eventState(event);
-    body.append(element('p','event-kind',[event.kind,event.status||(state==='ongoing'?'Happening now':'')].filter(Boolean).join(' · ')),element('h3','',event.title));
-    const details=[eventTimeLabel(event),event.location].filter(Boolean);
-    if(event.allDay&&event.end-event.start>26*3600000)details.unshift(`Until ${viennaFormat(event.end-1,{day:'numeric',month:'short',year:'numeric'})}`);
-    body.append(element('p','event-details',details.join(' · ')));
-    if(event.description)body.append(element('p','event-description',event.description));
-    row.append(date,body);if(event.url)row.append(link(`${event.linkLabel} ↗`,event.url));host.append(row);
+  if(!target)return;
+  const area=target.closest('.area');
+  if(area)area.open=true;
+  if(target.matches('.area,.research'))target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:'instant'});
+}
+window.addEventListener('hashchange',navigate);
+document.addEventListener('click',event=>{
+  const a=event.target.closest('a[href^="#"]');
+  if(a && a.hash===location.hash && !event.metaKey && !event.ctrlKey){
+    event.preventDefault();
+    navigate();
   }
-}
-function setEventView(view){eventView=view;document.querySelectorAll('#event-filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));renderEvents();}
-async function loadEvents(){
-  const host=$('#events-list');
-  try{const url=new URL('data/events.json',base),payload=await fetchJSON(url);events=normaliseEvents(payload,url);host.setAttribute('aria-busy','false');renderEvents();
-    if(payload.feed?.state==='fallback'){const note=$('#events-note');note.hidden=false;note.textContent='The external feed could not be refreshed at the last build. These are the saved local listings; please check the event details before visiting.';}
-  }catch(error){host.setAttribute('aria-busy','false');message(host,'Events are temporarily unavailable.','Please check the MUK website for current announcements.');console.warn(error);}
-}
-$('#filters').addEventListener('click',e=>{const button=e.target.closest('button[data-filter]');if(!button)return;filter=button.dataset.filter;document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderProjects();});
-$('#event-filters').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setEventView(b.dataset.view);});
+});
+navigate();
 mountField($('#signal-field'),$('#field'),$('#motion-toggle'));
-loadProjects();loadEvents();
-setInterval(()=>{if(!document.hidden)renderEvents();},60000);
+loadProjects();

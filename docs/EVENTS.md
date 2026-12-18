@@ -1,3 +1,5 @@
+> Archived setup. The portal now links to the MUK calendar. The build no longer publishes a feed.
+
 # Maintain events from a Google Sheet
 
 A spreadsheet editor does not need GitHub access after the one-time setup. The portal’s publishing job downloads the public sheet and creates a same-origin JSON snapshot. There is no Google iframe, visitor login, API key or CORS proxy.

@@ -16,11 +16,11 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parent.parent
 OUTPUT=ROOT/'test-results'
 OUTPUT.mkdir(exist_ok=True)
-REGISTRY=json.loads((ROOT/'data/projects.json').read_text())
+REGISTRY=json.loads((ROOT/'_site/data/projects.json').read_text())
 ENTRIES=[e for e in REGISTRY['projects'] if e.get('enabled') is not False]
 IDS=[e['id'] for e in ENTRIES]
 COUNT=len(IDS)
-NAMES={'pianorules':'PianoRules','tesserakt':'Tesserakt 2.0','klavier':'Expressive Performance Lab','stargaze':'Stargaze','tutor':'Tutor','virtualface':'VirtualFace','salta':'SALTA'}
+NAMES={'lightkeys':'LightKeys','pianorules':'PianoRules','tesserakt':'Tesserakt 2.0','klavier':'Expressive Performance Lab','stargaze':'Stargaze','tutor':'Tutor','virtualface':'VirtualFace','salta':'SALTA'}
 
 def fixture(entry,url):
     name=NAMES.get(entry['id'],entry['id'])
@@ -34,7 +34,7 @@ def fixture_names(category=None):
     result=[]
     for entry in ENTRIES:
         f=fixture(entry,'https://example.org/')
-        if not category or f['category']==category or category in [t.lower() for t in f['tags']]:result.append(f['title'])
+        if not category or category in entry.get('uses',[]) or f['category']==category or category in [t.lower() for t in f['tags']]:result.append(f['title'])
     return result
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -52,6 +52,10 @@ public={}
 manifest_report=[]
 for entry in ENTRIES:
     try:
+        if entry['manifest'].startswith('../local-preview/') and not os.getenv('CI'):
+            public[entry['id']]=json.loads((ROOT/'_site/data'/entry['manifest']).read_text())
+            manifest_report.append({'id':entry['id'],'local':True})
+            continue
         with urlopen(entry['manifest'],timeout=20) as response:
             raw=response.read(65537)
             if len(raw)>65536:raise ValueError('Manifest exceeds 64 KiB')
@@ -69,6 +73,8 @@ with tempfile.TemporaryDirectory() as temp:
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(QuietHandler,directory=temp))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/PORTAL/'
+    for entry in ENTRIES:
+        entry['manifest']=urljoin(url+'data/projects.json',entry['manifest'])
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True,executable_path=os.getenv('CHROME_BIN'),args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
         errors=[]
@@ -82,7 +88,7 @@ with tempfile.TemporaryDirectory() as temp:
         page.add_init_script("window.__micRequests=0;const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async(options)=>{window.__micRequests++;window.__micStream=await original(options);return window.__micStream;};")
         page.goto(url)
         expect(page.locator('.project-card')).to_have_count(COUNT)
-        expect(page.locator('#project-count')).to_have_text(f'{COUNT:02d} projects')
+        expect(page.locator('#project-count')).to_have_text(f'{COUNT:02d} results')
         expect(page.locator('.project-card h3')).to_have_text(fixture_names())
         assert page.locator('iframe').count()==0
         assert page.evaluate('window.__micRequests')==0
@@ -104,15 +110,106 @@ with tempfile.TemporaryDirectory() as temp:
         page.locator('#lab').scroll_into_view_if_needed()
         expect(page.locator('#signal-field')).to_have_attribute('data-microphone','off')
         assert page.evaluate('window.__micStream.getTracks().every(t=>t.readyState==="ended")')
+        expect(page.locator('#research')).to_be_visible()
+        expect(page.locator('#projects')).to_be_hidden()
+        page.locator('.switcher a[href="#projects"]').click()
+        expect(page.locator('.area>.share-row button')).to_have_count(5)
+        for anchor in ('focus-attention','focus-pedagogy','focus-technology','focus-transmedia','focus-documentation','attention','formal-functions'):
+            page.goto(url+'#'+anchor)
+            expect(page.locator('#'+anchor+' > '+('summary' if anchor.startswith('focus-') else 'div h2')).first).to_be_in_viewport()
+            expect(page.locator('#'+anchor)).to_be_visible()
+        page.goto(url)
+        page.reload()
+        page.locator('.switcher a[href="#projects"]').click()
         for category in ['Performance','Learning']:
             page.get_by_role('button',name=category,exact=True).click()
             expected=fixture_names(category.lower())
             expect(page.locator('.project-card')).to_have_count(len(expected))
             expect(page.locator('.project-card h3')).to_have_text(expected)
-        page.get_by_role('button',name='All projects',exact=True).click()
-        page.get_by_role('button',name='Archive',exact=True).click()
-        expect(page.locator('.event-row')).to_have_count(1)
-        assert '10:00–16:30' in page.locator('.event-row').inner_text()
+        expect(page.locator('[aria-label="Filter by type"]')).to_have_count(0)
+        page.locator('[data-filter="dance"]').click()
+        def open_details(name):
+            page.locator('.switcher a[href="#projects"]').click()
+            details=page.locator(f'#tool-{name} details')
+            if not details.evaluate('(el)=>el.open'):details.locator('summary').click()
+        if 'klavier' in IDS:
+            page.locator('.switcher a[href="#research"]').click()
+            page.locator('.area:has(#expression) summary').click()
+            page.locator('#research a[href="#tool-klavier"]').click()
+            expect(page.locator('#tool-klavier')).to_be_focused()
+            expect(page.locator('#tool-klavier a[href="#expression"]')).to_contain_text('Expressive performance & pedagogy')
+            expect(page.locator('#tool-klavier a',has_text='Klaus Sticken')).to_have_attribute('href',page.locator('#sticken').get_attribute('href'))
+        if 'stargaze' in IDS:
+            open_details('stargaze')
+            page.locator('#tool-stargaze a[href="#attention"]').click()
+            expect(page.locator('#attention h2')).to_be_in_viewport()
+            page.locator('#attention a[href="#tool-stargaze"]').click()
+            expect(page.locator('#tool-stargaze')).to_be_focused()
+            expect(page.locator('#tool-stargaze .research-credit')).to_contain_text('Scientific advisor · Franz Kerschbaum')
+        if 'tutor' in IDS:
+            open_details('tutor')
+            page.locator('#tool-tutor a[href="#monitored-practice"]').click()
+            expect(page.locator('#monitored-practice h2')).to_be_in_viewport()
+            expect(page.locator('#monitored-practice a',has_text='Pianist to Pianist')).to_have_count(1)
+            page.locator('#monitored-practice a[href="#tool-tutor"]').click()
+            expect(page.locator('#tool-tutor')).to_be_focused()
+        for tool in ('pianorules','tesserakt'):
+            if tool not in IDS:continue
+            open_details(tool)
+            page.locator(f'#tool-{tool} a[href="#delegating-attention"]').click()
+            expect(page.locator('#delegating-attention h2')).to_be_in_viewport()
+            page.locator(f'#delegating-attention a[href="#tool-{tool}"]').click()
+            expect(page.locator(f'#tool-{tool}')).to_be_focused()
+            page.locator(f'#tool-{tool} a[href="#digital-preparation"]').click()
+            expect(page.locator('#digital-preparation h2')).to_be_in_viewport()
+            page.locator(f'#digital-preparation a[href="#tool-{tool}"]').click()
+            expect(page.locator(f'#tool-{tool}')).to_be_focused()
+        if 'tesserakt' in IDS:
+            open_details('tesserakt')
+            page.locator('#tool-tesserakt a[href="#tesserakt-history"]').click()
+            expect(page.locator('#tesserakt-history h3')).to_be_in_viewport()
+            expect(page.locator('#tesserakt-history a[href*="zenodo"]')).to_have_count(3)
+        if 'virtualface' in IDS:
+            open_details('virtualface')
+            expect(page.locator('#tool-virtualface .research-credit')).to_have_count(2)
+            page.locator('#tool-virtualface a[href="#interface-design"]').click()
+            expect(page.locator('#interface-design h2')).to_be_in_viewport()
+            expect(page.locator('#attention')).to_be_visible()
+            page.locator('#interface-design a[href="#tool-virtualface"]').click()
+            expect(page.locator('#tool-virtualface')).to_be_focused()
+            page.locator('#tool-virtualface a[href="#performer-interface"]').click()
+            expect(page.locator('#performer-interface h2')).to_be_in_viewport()
+            expect(page.locator('#performer-interface a[href*="doi.org"]')).to_have_attribute('href','https://doi.org/10.1017/S1355771809000272')
+            page.locator('#performer-interface a[href="#tool-virtualface"]').click()
+            expect(page.locator('#tool-virtualface')).to_be_focused()
+        if 'salta' in IDS:
+            page.locator('.switcher a[href="#projects"]').click()
+            page.locator('[data-filter="dance"]').click()
+            expect(page.locator('#tool-salta a',has_text='Open SALTA')).to_have_attribute('href','https://salta.mdw.ac.at/')
+            open_details('salta')
+            page.locator('#tool-salta a[href="#formal-functions"]').click()
+            expect(page.locator('#formal-functions h2')).to_be_in_viewport()
+            page.locator('#formal-functions a[href="#tool-salta"]').click()
+            page.locator('#tool-salta a[href="#documentation"]').click()
+            expect(page.locator('#documentation h2')).to_be_in_viewport()
+        page.goto(url)
+        expect(page.locator('.project-card')).to_have_count(COUNT)
+        if 'lightkeys' in IDS:
+            open_details('lightkeys')
+            page.locator('#tool-lightkeys a[href="#midi-to-light"]').click()
+            expect(page.locator('#midi-to-light h2')).to_be_in_viewport()
+            expect(page.locator('#transpositions')).to_be_visible()
+            page.locator('#midi-to-light a[href="#tool-lightkeys"]').click()
+            expect(page.locator('#tool-lightkeys')).to_be_focused()
+        if 'sound2midi' in IDS:
+            open_details('sound2midi')
+            page.locator('#tool-sound2midi a[href="#transpositions"]').click()
+            expect(page.locator('#transpositions h2')).to_be_in_viewport()
+            page.locator('#transpositions a[href="#tool-sound2midi"]').click()
+            expect(page.locator('#tool-sound2midi')).to_be_focused()
+        page.get_by_role('button',name='All uses').click()
+        expect(page.locator('nav a',has_text='Events')).to_have_attribute('href','https://muk.ac.at/en/event-schedule.html')
+        expect(page.locator('.hero-actions .text-link')).to_have_attribute('href','#projects')
         page.get_by_role('button',name='Pause generative graphics').click()
         page.reload();expect(page.locator('#motion-toggle')).to_have_attribute('aria-pressed','false')
         expect(page.locator('#microphone-toggle')).to_be_disabled()
@@ -140,17 +237,19 @@ with tempfile.TemporaryDirectory() as temp:
         page.goto(url);expect(page.locator('.project-card h3')).to_have_text('<img onerror=alert(1)>')
         assert page.locator('.project-card h3 img').count()==0
         assert page.locator('.repo-link').count()==0
-        page.get_by_role('button',name='Load interactive preview').click()
+        page.locator('.switcher a[href="#projects"]').click()
+        page.get_by_role('button',name='Try demo').click()
         expect(page.locator('iframe')).to_have_attribute('sandbox','allow-scripts')
         page.frame_locator('iframe').get_by_role('button',name='New pattern').click()
         page.get_by_role('button',name='Close preview').click();expect(page.locator('iframe')).to_have_count(0);context.close()
         # No mocked manifests, thumbnails or HTML in this integration check.
-        context=browser.new_context(viewport={'width':1440,'height':1000})
+        context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='no-preference')
         page=context.new_page();watch(page)
         page.add_init_script("if(/\\/(Klavier|Stargaze|sound2midi|VirtualFace|saltaR)\\/portal\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
         page.goto(url)
+        page.locator('.switcher a[href="#projects"]').click()
         expect(page.locator('.project-card[data-source="manifest"]')).to_have_count(COUNT,timeout=15000)
-        expect(page.locator('#project-count')).to_have_text(f'{COUNT:02d} projects')
+        expect(page.locator('#project-count')).to_have_text(f'{COUNT:02d} results')
         expect(page.locator('#project-notice')).to_be_hidden()
         assert page.locator('.project-card').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)')==IDS
         for position,entry in enumerate(ENTRIES,1):
@@ -165,16 +264,30 @@ with tempfile.TemporaryDirectory() as temp:
                 expect(card.locator('img')).to_have_js_property('complete',True,timeout=10000)
                 assert card.locator('img').evaluate('el=>el.naturalWidth>0')
             if not (metadata.get('embed') or metadata.get('portal')):continue
-            card.get_by_role('button',name='Load interactive preview').click()
+            page.goto(url+'#tool-'+name)
+            expect(card).to_be_focused()
+            expect(card.locator('.share-link')).to_have_text('Copy tool link')
+            expect(card.locator('.preview-toggle')).to_have_attribute('aria-expanded','true')
             frame=card.frame_locator('iframe')
             try:
                 expect(card.locator('.embed-region p')).to_contain_text('Interactive sketch supplied',timeout=15000)
                 expect(card.locator('iframe')).to_have_attribute('sandbox','allow-scripts')
+                card.locator('iframe').scroll_into_view_if_needed()
+                expect(card.locator('iframe')).to_be_in_viewport()
                 page.wait_for_timeout(250)
                 if name=='pianorules':
                     frame.get_by_role('button',name='Dm7',exact=True).click()
                     expect(frame.locator('#chord-label')).to_have_text('D · F · A · C')
                     frame.locator('#mode').click()
+                elif name=='lightkeys':
+                    frame.get_by_role('button',name='Am',exact=True).click()
+                    expect(frame.locator('p[role=status]')).to_contain_text('green')
+                    frame.locator('select').select_option(index=1)
+                    expect(frame.locator('p[role=status]')).to_contain_text('pink')
+                    frame.locator('input').press('Home')
+                    expect(frame.locator('p[role=status]')).to_contain_text('DMX 0/255')
+                    frame.locator('input').press('End')
+                    expect(frame.locator('p[role=status]')).to_contain_text('DMX 255/255')
                 elif name=='tutor':
                     frame.locator('#dynamics').fill('16');expect(frame.locator('#dynamics-value')).to_have_text('+16')
                     frame.locator('#reset').click();expect(frame.locator('#dynamics-value')).to_have_text('0')
@@ -187,9 +300,9 @@ with tempfile.TemporaryDirectory() as temp:
                     frame.get_by_role('button',name='Pause motion',exact=True).click()
                     expect(frame.locator('[data-motion]')).to_have_attribute('aria-pressed','false')
                     frame.get_by_role('button',name='Enable motion',exact=True).click()
-                    assert card.locator('a',has_text='Open project').get_attribute('href')=='https://adrianartacho.github.io/TesserAkt/site/'
+                    assert card.locator('.project-actions a.text-link').get_attribute('href')=='https://adrianartacho.github.io/TesserAkt/site/'
                 elif name=='klavier':
-                    assert card.locator('a',has_text='Open project').get_attribute('href')==urljoin(entry['manifest'],'../')
+                    assert card.locator('.project-actions a.text-link').get_attribute('href')==urljoin(entry['manifest'],'../')
                     assert frame.locator('body').evaluate('()=>window.__previewHardwareRequests')==0
                     frame.locator('#arc').fill('25');expect(frame.locator('#arc-value')).to_have_text('25%')
                     frame.locator('#sway').fill('80');expect(frame.locator('#sway-value')).to_have_text('80%')
@@ -205,7 +318,7 @@ with tempfile.TemporaryDirectory() as temp:
                     assert frame.locator('body').evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
                     assert frame.locator('body').evaluate('()=>document.body.scrollHeight<=innerHeight')
                 elif name=='stargaze':
-                    assert card.locator('a',has_text='Open project').get_attribute('href')==urljoin(entry['manifest'],metadata['project'])
+                    assert card.locator('.project-actions a.text-link').get_attribute('href')==urljoin(entry['manifest'],metadata['project'])
                     assert frame.locator('body').evaluate('()=>window.__previewHardwareRequests')==0
                     expect(frame.locator('header')).to_contain_text('SILENT SKETCH')
                     # Pause through the real parent protocol, then use keyboard input.
@@ -226,8 +339,8 @@ with tempfile.TemporaryDirectory() as temp:
                 elif name in ('sound2midi','virtualface','salta'):
                     card.locator('iframe').scroll_into_view_if_needed()
                     expect(frame.locator('main')).to_be_in_viewport(ratio=.99)
-                    expect(card.locator('a',has_text='Open project')).to_have_attribute('href',urljoin(entry['manifest'],'../'))
-                    expect(card.locator('a',has_text='Documentation')).to_have_attribute('href',urljoin(entry['manifest'],metadata['documentation']))
+                    expect(card.locator('.project-actions a.text-link')).to_have_attribute('href',entry.get('platform',{}).get('url',urljoin(entry['manifest'],'../')))
+                    expect(card.locator('.tool-details .repo-link',has_text='Documentation')).to_have_attribute('href',urljoin(entry['manifest'],metadata['documentation']))
                     if name=='sound2midi':
                         slider=frame.get_by_role('slider')
                         slider.press('Home')
@@ -285,7 +398,7 @@ with tempfile.TemporaryDirectory() as temp:
         page.screenshot(path=str(OUTPUT/'mobile.png'),full_page=True)
         assert not errors,errors
         (OUTPUT/'summary.json').write_text(json.dumps({'passed':True,'project_ids':IDS,'count':COUNT,'page_errors':errors,
-            'checks':['public manifests and thumbnails','registry order and numbering','sandboxed previews','Stargaze keyboard and pause controls','sound2midi sensitivity and motion','VirtualFace pitch variants','SALTA multimodal timeline','desktop/mobile','opt-in microphone','filters and Vienna events']},indent=2)+'\n')
+            'checks':['public manifests and thumbnails','registry order and numbering','sandboxed previews','Stargaze keyboard and pause controls','sound2midi sensitivity and motion','VirtualFace pitch variants','SALTA multimodal timeline','desktop/mobile','opt-in microphone','filters and MUK events']},indent=2)+'\n')
         context.close();browser.close()
     server.shutdown()
-print(f'PASS: {COUNT} live project-owned cards in registry order {IDS}; sandboxed sketches; desktop/mobile; keyboard and motion controls; microphone opt-in/stop/denial; reduced motion; disabled storage; safe metadata; category filters and Vienna events.')
+print(f'PASS: {COUNT} project-owned cards in registry order {IDS}; sandboxed sketches; desktop/mobile; keyboard and motion controls; microphone opt-in/stop/denial; reduced motion; disabled storage; safe metadata; category filters and MUK events.')

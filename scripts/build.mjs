@@ -3,7 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { fetchText, parseCSV, normaliseEvents, safeURL } from '../js/core.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const publicBase = 'https://muk-research.github.io/PORTAL/data/events.json';
+const publicBase = 'https://muk-labs.github.io/PORTAL/data/events.json';
 
 /** Validate the editable registry without fixing its length or display order. */
 export function validateRegistry(registry) {
@@ -44,22 +44,37 @@ export async function resolveEventFeed(config, saved, fetcher = fetchText) {
   }
 }
 
-export async function build() {
+export async function build(previews=[]) {
   const target = resolve(root, '_site');
   let registry;
   try { registry = JSON.parse(await readFile(resolve(root,'data/projects.json'),'utf8')); }
   catch (error) { throw new Error(`Cannot read data/projects.json; check JSON commas and quoting. ${error.message}`); }
   validateRegistry(registry);
-  const config = JSON.parse(await readFile(resolve(root,'data/config.json'),'utf8'));
-  const saved = JSON.parse(await readFile(resolve(root,'data/events.json'),'utf8'));
-  const events = await resolveEventFeed(config,saved);
   await rm(target,{recursive:true,force:true});await mkdir(target,{recursive:true});
   // Explicit allow-list: never publish .git, workflows, tests or arbitrary local files.
-  for(const name of ['index.html','privacy.html','assets','js','data','templates','Reference'])
+  for(const name of ['index.html','privacy.html','assets','js','templates','Reference'])
     await cp(resolve(root,name),resolve(target,name),{recursive:true});
   await writeFile(resolve(target,'.nojekyll'),'');
-  await writeFile(resolve(target,'data/events.json'),JSON.stringify(events,null,2)+'\n');
+  await mkdir(resolve(target,'data'));
+  for(const [previewId,previewDir] of previews){
+    const entry=registry.projects.find(p=>p.id===previewId);
+    if(!entry||!previewDir||process.env.CI)throw new Error('Local preview requires a registered ID and a portal directory outside CI');
+    const folder=resolve(target,'local-preview',entry.id);
+    await mkdir(folder,{recursive:true});
+    for(const name of ['metadata.json','preview.svg','index.html']){
+      await writeFile(resolve(folder,name),await readFile(resolve(previewDir,name)));
+    }
+    entry.manifest=`../local-preview/${entry.id}/metadata.json`;
+  }
+  await writeFile(resolve(target,'data/projects.json'),JSON.stringify(registry,null,2)+'\n');
   await writeFile(resolve(target,'data/build.json'),JSON.stringify({commit:process.env.GITHUB_SHA||'local',builtAt:new Date().toISOString()},null,2)+'\n');
-  console.log(`Built _site/ · ${registry.projects.filter(p=>p.enabled!==false).length} project(s) · ${events.events.length} event(s) · feed: ${events.feed.state}`);
+  console.log(`Built _site/ · ${registry.projects.filter(p=>p.enabled!==false).length} project(s)`);
 }
-if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await build();
+if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const previews=[];
+  for(let i=2;i<process.argv.length;i+=3){
+    if(process.argv[i]!=='--preview'||!process.argv[i+2])throw new Error('Expected --preview <id> <portal directory>');
+    previews.push([process.argv[i+1],process.argv[i+2]]);
+  }
+  await build(previews);
+}

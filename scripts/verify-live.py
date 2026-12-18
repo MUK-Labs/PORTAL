@@ -28,7 +28,7 @@ for attempt in range(12):
         assert b'LocalMicrophone' in get('js/microphone.mjs')
         registry=json.loads(get('data/projects.json'))['projects']
         assert isinstance(registry,list)
-        assert json.loads(get('data/events.json'))['feed']['state'] in ['local','external','fallback']
+        assert get('assets/muk-black.png').startswith(b'\x89PNG')
         assert b'prl:resize' in get('templates/portal/index.html')
         print(f'PUBLIC SITE VERIFIED: {base} · commit {expected}')
         break

@@ -7,3 +7,45 @@
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 .skip-link:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Official mark on a light ground, with the lab name set separately. */
+.brand{flex-direction:row;align-items:center;gap:14px;font-size:1.04rem;line-height:1.13;letter-spacing:-.03em;font-weight:600;flex-shrink:0}
+.brand img{width:80px;height:auto;background:transparent;filter:invert(1)}
+#filters{display:grid;gap:10px}
+.filters{align-items:center}
+.filters .micro{width:44px}
+#project-count{white-space:nowrap}
+.project-setup{font-size:.8rem;margin:16px 0 0;color:var(--ink)}
+.project-actions{justify-content:flex-start;gap:12px 18px}
+.preview-toggle{background:var(--green);color:var(--bg);padding:10px 15px;border-radius:5px;font-size:.78rem;font-weight:bold}
+.preview-toggle:hover{background:var(--ink);color:var(--bg)}
+.project-actions .repo-link{font-size:.73rem}
+@media(max-width:680px){
+  .site-header{flex-wrap:wrap;height:auto;padding-block:17px 9px;gap:10px}
+  .brand{font-size:.9rem;gap:10px}
+  .brand img{width:64px}
+  nav{width:100%;justify-content:space-between;font-size:.75rem;gap:5px}
+  .filters .micro{width:100%}
+  #filters{gap:16px}
+  .footer-top{flex-wrap:wrap}
+  .footer-top>p{display:none}
+  .hero-actions{flex-wrap:wrap}
+}
+.research{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid var(--line)}
+.research h2{font-size:clamp(2.6rem,4.7vw,5rem)}
+.research-copy{max-width:56ch;color:#c5cac5}
+.research-copy .eyebrow,.research-copy a,.research-credit a{color:var(--green)}
+.research-copy p:nth-child(2){font-size:1.32rem;line-height:1.4;color:var(--ink);margin:20px 0}
+.research-copy p,.research-credit{margin-bottom:18px}
+.research-credit{font-size:.8rem;color:var(--muted)}
+.research-copy a:hover,.research-credit a:hover{text-decoration:underline}
+.project-card:target{border-color:var(--green)}
+@media(max-width:760px){.research{grid-template-columns:1fr;gap:28px}nav{font-size:.69rem}}
+@media(max-width:365px){nav{font-size:.62rem}}
+.research-copy h3{margin:28px 0 10px;color:var(--ink);font-size:1.55rem;font-weight:400;letter-spacing:-.03em}
+.research-credit{line-height:1.9}
+.faculty:hover{color:var(--green);text-decoration:underline}
+
+.research-copy{min-width:0}
+.rule-example{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-left:2px solid var(--green);padding:16px;color:var(--green);font: .85rem/1.7 "Courier New",monospace;margin:20px 0}
+.history{border-top:1px solid var(--line);margin-top:36px;padding-top:12px}.history .archive{font-size:.86rem;line-height:2}

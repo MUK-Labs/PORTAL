@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101211">
-  <meta name="description" content="Piano, code and artistic research. Explore projects and events around the Bösendorfer Performance Lab at MUK’s Otto Wagner Areal, Vienna.">
+  <meta name="description" content="Piano, code and artistic research. Explore projects and tools around the Bösendorfer Performance Lab at MUK’s Otto Wagner Areal, Vienna.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta property="og:title" content="Performance Research Lab · MUK@OWA">
+  <meta property="og:title" content="Bösendorfer Performance Lab · MUK@OWA">
   <meta property="og:description" content="A meeting point for piano, code and artistic research.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://muk-research.github.io/PORTAL/Reference/B%C3%B6sendorfer%20Performance%20Lab_Bewerbungsbild_21052026.jpeg">
-  <title>Performance Research Lab · MUK@OWA</title>
+  <meta property="og:image" content="https://muk-labs.github.io/PORTAL/Reference/B%C3%B6sendorfer%20Performance%20Lab_Bewerbungsbild_21052026.jpeg">
+  <title>Bösendorfer Performance Lab · MUK@OWA</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="stylesheet" href="./assets/field.css">
@@ -19,44 +19,260 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
-    <a class="brand" href="./" aria-label="MUK at OWA — Performance Research Lab home"><span class="brand-name">MUK<span class="at">@</span>OWA<span class="brand-dot"></span></span><span class="brand-caption">Performance Research Lab</span></a>
-    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#events">What’s on</a><a href="#lab">The lab <span aria-hidden="true">↗</span></a></nav>
+    <a class="brand" href="./"><img src="./assets/muk-black.png" width="86" height="56" alt="MUK"><span>Bösendorfer<br>Performance Lab</span></a>
+    <nav aria-label="Main navigation"><a href="#research">Research areas</a><a href="#projects">Tools &amp; demos</a><a href="https://muk.ac.at/en/themuk/muk-at-owa.html">MUK@OWA ↗</a><a href="https://muk.ac.at/en/event-schedule.html">Events ↗</a></nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> Art · Research · Technology</p>
+        <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> Piano · Code · Artistic research</p>
         <h1 id="hero-title">Performance,<br><em>reimagined.</em></h1>
-        <p class="hero-description">A meeting point for piano, code and artistic research. Exploring what happens between human expression and machine possibility.</p>
-        <div class="hero-actions"><a class="button button-light" href="#projects">Explore the projects <span aria-hidden="true">↘</span></a><a class="text-link" href="#events">Visit the lab <span aria-hidden="true">↗</span></a></div>
+        <p class="hero-description">Explore artistic research, interactive experiments and software from the Performance Lab at the Music and Arts University of the City of Vienna.</p>
+        <div class="hero-actions"><a class="button button-light" href="#research">Explore research ↘</a><a class="text-link" href="#projects">Try the tools ↓</a></div>
       </div>
       <div class="signal-field" id="signal-field">
         <div class="field-label" aria-hidden="true"><span>01 / SIGNAL FIELD</span><span>MOVE · PLAY · LISTEN</span></div>
         <canvas id="field" aria-hidden="true"></canvas>
         <div class="field-bottom"><div class="field-controls" role="group" aria-label="Light field controls"><button id="field-pulse" class="small-button" type="button">Send a pulse ↗</button><button id="field-remix" class="small-button" type="button">Remix ↻</button><button id="microphone-toggle" class="small-button" type="button" aria-pressed="false" aria-describedby="field-status">Enable microphone ○</button><span class="mic-meter-track" aria-hidden="true"><span id="mic-meter"></span></span><button id="motion-toggle" class="small-button" aria-pressed="false" type="button" hidden>Pause motion Ⅱ</button></div><p id="field-status" role="status">Move to bend · click or tap for a pulse. Microphone is off.</p></div>
       </div>
-      <div class="hero-foot"><span>Bösendorfer Performance Lab</span><span>Otto Wagner Areal <span class="muted">/</span> Vienna</span><a href="#projects" aria-label="Scroll to projects">↓</a></div>
+      <div class="hero-foot"><span>MUK@OWA</span><span>Otto Wagner Areal <span class="muted">/</span> Vienna</span><a href="#research" aria-label="Scroll to research areas">↓</a></div>
+    </section>
+    <nav class="switcher" aria-label="Explore the collection">
+      <a href="#research" aria-current="true">Research areas</a>
+      <a href="#projects">Tools &amp; demos</a>
+    </nav>
+    <section id="research" class="wrap" aria-label="Research areas">
+      <details class="area" id="focus-attention">
+        <summary><span class="micro">01</span><span class="area-title">Attention in <em>performance</em></span>
+          <span class="area-question">How does attention shape a performance, and how do instruments shape attention?<small>Stargaze · VirtualFace · PianoRules · Tesserakt</small></span><span class="expand" aria-hidden="true">+</span></summary>
+    <article class="research" id="attention" aria-labelledby="attention-title">
+      <div>
+        <p class="eyebrow muted">Artistic research · Gaze and sound</p>
+        <h2 id="attention-title">Attention as a <br><em>performance gesture</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">Stargaze · Gaze and sound</p>
+        <p>What happens when a performer’s gaze becomes part of the music?</p>
+        <p>A performer can linger on a star, return to it or sweep across a constellation. Each shift of attention becomes a musical decision. Stargaze uses the movement of the eyes as a gesture the audience can hear. A gaze trace tells us where someone looks, while what they listen for remains an open question.</p>
+        <h3 lang="de">Überm Sternenzelt</h3>
+        <p>In this work, a performer explores three star maps with their eyes. Stargaze translates the path and speed of their gaze, and the time they spend looking at each celestial object, into melodies and harmonies. The <a href="https://muk.ac.at/artikel/wenn-klang-fluegel-bekommt-erfolgreiche-eroeffnung-des-boesendorfer-performance-lab.html">lab’s Disklavier ↗</a> plays them in real time.</p>
+        <p>Concept and software · <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho ↗</a><br>Scientific advisor · <a id="kerschbaum" href="https://ucrisportal.univie.ac.at/en/persons/franz-kerschbaum/">Franz Kerschbaum ↗</a><br>Department of Astrophysics, University of Vienna</p>
+        <a class="text-link" href="#tool-stargaze">Explore the related tool · Stargaze →</a>
+      </div>
+    </article>
+    <article class="research" id="interface-design" aria-labelledby="interface-title">
+      <div>
+        <p class="eyebrow muted">Interface design · Visual attention</p>
+        <h2 id="interface-title">Designing for <br><em>attention</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">VirtualFace · Interface design</p>
+        <p>When a keyboard demands a second glance, what happens to the duet?</p>
+        <p>In Stargaze, the performer directs the music with their eyes. With VirtualFace, we turn the question around. How does the design of the instrument direct the performer’s gaze?</p>
+        <p>Imagine two players trading a phrase. One plays on a screen, the other cues each entry with a breath. Try the exchange on <a href="https://muk-labs.github.io/VirtualFace/?layout=vogel">Vogel’s keyboard ↗</a>, then switch to <a href="https://muk-labs.github.io/VirtualFace/">Stamm’s layout ↗</a>. Keep the pitches and tempo the same. When can the player look up in time to catch the cue?</p>
+        <p>Compare the moments when each player searches for a key, recognises a pattern or trusts a familiar movement. Repeat the exchange once the fingerings are familiar. Which demands disappear with practice, and which still draw attention away from the other player?</p>
+        <p><a class="text-link" href="#tool-virtualface">Explore VirtualFace →</a></p>
+        <a href="#performer-interface">Explore how layouts shape musical gestures →</a>
+      </div>
+    </article>
+    <article class="research" id="delegating-attention" aria-labelledby="delegating-title">
+      <div>
+        <p class="eyebrow muted">Co-improvisation · Composition</p>
+        <h2 id="delegating-title">Delegating <br><em>attention</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">PianoRules · Tesserakt</p>
+        <p>When the instrument takes over a musical decision, what becomes possible for the performer?</p>
+        <p>Imagine improvising with a partner while keeping a repeating figure going with your left hand. Let PianoRules remember the figure and give it to the Disklavier. Your hand is free. Is your attention free too?</p>
+        <h3>Who follows whom?</h3>
+        <p>Try the duet again. This time, let a rule choose when a fragment returns and how it changes. A phrase you played a minute ago might come back just as your partner falls silent. You can answer it, interrupt it or let it take the lead. The instrument now offers cues of its own.</p>
+        <p>Compare the two takes. Did you catch a change in your partner’s breathing, try a different voicing or sustain a longer musical idea? How much effort went into anticipating the next entry or checking that the system was still following you?</p>
+        <h3>Composing the decisions</h3>
+        <p>In Tesserakt, an agent can cue, repeat or coordinate musical events. A composer can decide in advance which choices to delegate, which to leave open and when the player can intervene. We explore how those choices redistribute cognitive load and change what performers can hear, imagine and act on together.</p>
+        <p><a class="text-link" href="#tool-pianorules">Explore PianoRules →</a> · <a class="text-link" href="#tool-tesserakt">Explore Tesserakt →</a></p>
+        <a href="#digital-preparation">How these instruments are prepared →</a>
+      </div>
+    </article>
+      </details>
+      <details class="area" id="focus-pedagogy">
+        <summary><span class="micro">02</span><span class="area-title">Expressive performance <em>&amp; pedagogy</em></span>
+          <span class="area-question">What can we learn by listening to the same phrase across lessons and semesters?<small>Expressive Performance Lab · Tutor</small></span><span class="expand" aria-hidden="true">+</span></summary>
+    <article class="research" id="expression" aria-labelledby="research-title">
+      <div>
+        <p class="eyebrow muted">Research project · Piano pedagogy</p>
+        <h2 id="research-title">Expression in <br><em>piano performance</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">Started in 2016 · MUK piano class</p>
+        <p>How can pianists hear and describe what makes one interpretation of a phrase different from another?</p>
+        <p>In 2016, <a id="sticken" href="https://muk.ac.at/studienangebot/lehrende/details/klaus-sticken.html">Prof. Klaus Sticken ↗</a> and <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho ↗</a> began a collaboration with Sticken’s piano class at MUK. They followed the same group of students over several semesters.</p>
+        <p>The project combines quantitative analysis of timing, dynamics and articulation with computer-generated variations of a phrase. Comparing these versions lets students and teachers explore how individual changes affect what they hear and discuss interpretive choices in lessons.</p>
+        <a class="text-link" href="#tool-klavier">Explore the related tool · Expressive Performance Lab →</a>
+      </div>
+    </article>
+    <article class="research" id="monitored-practice" aria-labelledby="practice-title">
+      <div>
+        <p class="eyebrow muted">Instrumental teaching · Early-stage research</p>
+        <h2 id="practice-title">Monitored <br><em>practice</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">Piano pedagogy · Feedback</p>
+        <p>What can a student notice between lessons when they can see as well as hear how they played?</p>
+        <p>Tutor is an early software implementation of an approach to computer-assisted piano teaching developed by <a id="margulis" href="https://muk.ac.at/studienangebot/lehrende/details/jura-margulis.html">Prof. Jura Margulis ↗</a> at MUK. Adrián Artacho developed the software.</p>
+        <p>A student plays a phrase and compares it with a reference performance. A moving trace shows how strongly each key was struck, when the note began and how long the key was held. Two notes that sound disconnected might start exactly on time. The trace can help the student see that the first key was released early.</p>
+        <p>We’re exploring when this feedback helps students listen more closely and practise independently. When might the desire to match the trace get in the way of a student’s own interpretation?</p>
+        <p>For a broader account of Margulis’s approach to playing and teaching, see his book <a href="https://books.google.com/books/about/Pianist_To_Pianist.html?id=lTUryAEACAAJ"><em>Pianist to Pianist</em> ↗</a>.</p>
+        <a class="text-link" href="#tool-tutor">Explore the related tool · Tutor →</a>
+      </div>
+    </article>
+      </details>
+      <details class="area" id="focus-technology">
+        <summary><span class="micro">03</span><span class="area-title">Technology-mediated <em>performance</em></span>
+          <span class="area-question">How do artists shape an instrument’s response, and how does its design shape their playing?<small>PianoRules · Tesserakt · VirtualFace</small></span><span class="expand" aria-hidden="true">+</span></summary>
+    <article class="research" id="digital-preparation" aria-labelledby="preparation-title">
+      <div>
+        <p class="eyebrow muted">Technology-mediated performance</p>
+        <h2 id="preparation-title">Digitally prepared <br><em>instruments</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">Research project · Digital musical instruments</p>
+        <p>How can a pianist compose the way an instrument responds to a gesture?</p>
+        <p>Imagine playing a phrase, lifting your hands and hearing the piano answer an octave higher, more softly and in reverse. In a digitally prepared piano, the performer can change that relationship between gesture and sound as part of the composition.</p>
+        <p><a href="#delegating-attention">What changes when the instrument takes the lead? →</a></p>
+        <p>In a suite for two pianos developed in the Electronic Music course at MUK, a student set the second piano part a quarter tone below the first. The Disklavier’s built-in speakers carried that second part. Both parts seemed to come from inside the same instrument.</p>
+        <h3>From Max/MSP to the browser</h3>
+        <p>Earlier experiments with <a href="#tesserakt-history">TesserAkt ↓</a> in Max/MSP helped shape this approach. In <a href="https://the-smooth.space/blog/fractal-lab/"><em>Six Memos for a pianist and a self-playing piano</em> ↗</a>, a series of études for Bösendorfer’s CEUS system, Adrián Artacho explored how repeated and displaced musical gestures can create a sense of space.</p>
+        <p>With PianoRules, artists can write interactions for MIDI instruments such as the Disklavier in a browser, with no installation or prior programming experience. Its rule language reads much like a musical instruction. This rule gives the piano its answering phrase.</p>
+        <pre class="rule-example"><code>when phrase ends after 900ms:
+  remember phrase as melody
+  play remembered melody backwards transpose +12 velocity *0.45 timing *1.15</code></pre>
+        <p>Change <code>+12</code> to <code>+7</code> and the answer moves from an octave to a fifth. Play a phrase on a MIDI keyboard and listen to the answer through the built-in browser piano.</p>
+        <p><a class="text-link" href="#tool-pianorules">Explore PianoRules →</a> · <a href="https://muk-labs.github.io/PianoRules/docs/">Rule language guide ↗</a></p>
+        <div id="tesserakt-history" class="history">
+          <h3>TesserAkt · From library to environment</h3>
+          <p>What if a gesture could change a chord, a projected image and the light on stage at once?</p>
+          <p>Adrián Artacho developed <a href="https://the-smooth.space/blog/tesserakt-library/">the original TesserAkt library ↗</a> in the Fraktale Lab at the University of Music and Performing Arts Vienna (mdw), as part of the FWF-supported artistic research project <em>Atlas of Smooth Spaces</em>.</p>
+          <p>Tesserakt 2.0 builds on that library. Artists can work with patches in Max/MSP on its own or integrate devices into Ableton Live using Max for Live. Alongside real-time MIDI processing, the environment can connect sensor data and OSC messages with sound, video and DMX lighting. Individual devices have different requirements.</p>
+          <p><a class="text-link" href="#tool-tesserakt">Explore Tesserakt 2.0 →</a></p>
+          <p class="archive"><a href="https://doi.org/10.5281/zenodo.17379257">Zenodo archive ↗</a><br>
+          <a href="https://doi.org/10.5281/zenodo.17379258">v1.0 · Work in progress ↗</a> ·
+          <a href="https://doi.org/10.5281/zenodo.17381189">v1.1 · GUI reference ↗</a></p>
+        </div>
+      </div>
+    </article>
+      </details>
+    <article class="research" id="performer-interface" aria-labelledby="performer-interface-title">
+      <div>
+        <p class="eyebrow muted">Performance research · Interface design</p>
+        <h2 id="performer-interface-title">How a layout shapes <br><em>a performance</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">VirtualFace · Interface design</p>
+        <p>Play a phrase with one hand, then rearrange the keys so the same phrase takes two. Where do you breathe now? What does an audience see in the exchange between your hands that it might have missed in the sound alone?</p>
+        <p>At MUK, <a id="gerschlauer" href="https://muk.ac.at/studienangebot/lehrende/details/philipp-gerschlauer.html">Philipp Gerschlauer ↗</a> coordinates work with the <a href="https://eufonia.de/the-enharmonic-pipe-organ/">enharmonic organ designed by Martin Vogel ↗</a>.</p>
+        <p>VirtualFace lets us design a playing surface in the browser and send MIDI to the organ. We can change what falls under the fingers while keeping the same pipes and tuning.</p>
+        <h3>What does a layout ask of the player?</h3>
+        <p>Play a chord on <a href="https://muk-labs.github.io/VirtualFace/?layout=vogel">Vogel’s 1968 layout ↗</a>, then find the same pitches on <a href="https://muk-labs.github.io/VirtualFace/">the manual built for Hans-André Stamm ↗</a>. Move the chord up a whole tone. Where can your hand repeat a familiar shape? Where do you have to stop, look and work out the next interval?</p>
+        <p>Thor Magnusson describes musical instruments as <em>epistemic tools</em>. The arrangement of keys gives physical form to a way of thinking about pitch. We ask how much of the work of remembering and finding intervals a layout can carry for the performer, and what musical possibilities it brings into reach.</p>
+        <p>For a particular score, we might bring just the pitches of a difficult passage under one hand. For improvisation, we might group unfamiliar neighbours together. Could a fingering discovered by accident on the second layout become the starting point for a new piece?</p>
+        <p class="archive">Thor Magnusson (2009). <a href="https://doi.org/10.1017/S1355771809000272">Of Epistemic Tools: musical instruments as cognitive extensions ↗</a>. <cite>Organised Sound</cite> 14(2), 168–176.</p>
+        <a class="text-link" href="#tool-virtualface">Explore VirtualFace →</a> · <a href="https://muk-labs.github.io/VirtualFace/guide.html#midi">MIDI mapping guide ↗</a>
+        <p><a href="#interface-design">Explore interface design and attention →</a></p>
+      </div>
+    </article>
+      <details class="area" id="focus-transmedia">
+        <summary><span class="micro">04</span><span class="area-title">Transmedia <em>transpositions</em></span>
+          <span class="area-question">What changes when a voice becomes a sequence of notes and those notes become light?<small>sound2midi · LightKeys</small></span><span class="expand" aria-hidden="true">+</span></summary>
+    <article class="research" id="transpositions" aria-labelledby="transpositions-title">
+      <div>
+        <p class="eyebrow muted">Research project · Electronic Music</p>
+        <h2 id="transpositions-title">From sound <br><em>to MIDI</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">From the classroom · Real-time performance</p>
+        <p>What does a machine add to a sound when it tries to write it down?</p>
+        <p>This research grew out of teaching and student projects in Electronic Music at MUK. We explore what happens when performers translate sound into another medium in real time.</p>
+        <p>For his player piano studies, <a href="https://whitney.org/whitney-stories/player-piano-in-print">Conlon Nancarrow ↗</a> punched patterns into paper rolls that a mechanical piano turned into sound. With sound2midi, we travel in the opposite direction. A microphone picks up sound and the software turns the pitches it detects into MIDI notes on a scrolling piano roll.</p>
+        <p>A sustained voice might break into a flurry of short notes. A faint overtone might register as a second melody. We study these artifacts and experiment with them in performance. Could a singer shape that second melody by changing the colour of a vowel? What if the extra notes controlled a projection?</p>
+        <p>Teaching and student projects · Electronic Music, MUK<br>Software · <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho ↗</a></p>
+        <a class="text-link" href="#tool-sound2midi">Explore the related tool · sound2midi →</a>
+      </div>
+    </article>
+    <article class="research" id="midi-to-light" aria-labelledby="light-title">
+      <div>
+        <p class="eyebrow muted">Stage lighting · MIDI and DMX</p>
+        <h2 id="light-title">From MIDI <br><em>to light</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">LightKeys · Colour and movement</p>
+        <p>Can a change of light make us hear the same chord differently?</p>
+        <p>Play an A minor chord. LightKeys estimates its root and colours the stage green in a mapping inspired by Scriabin. Switch to Rimsky-Korsakov’s colours and the same chord turns the stage pink. The notes stay the same. What changes in the atmosphere of the scene?</p>
+        <p>A performer can also shape how light moves. Let the force of each attack drive a travelling spotlight, or let a steady stream of notes gradually bring more lamps into play. The browser desk translates MIDI notes and control changes into DMX lighting cues.</p>
+        <h3>From a voice to a stage</h3>
+        <p>Try connecting the MIDI output of <a href="#tool-sound2midi">sound2midi</a> to LightKeys through a virtual MIDI port. Sing a sustained vowel and slowly change its colour. If the detector picks up an overtone, can you see the change in the light before you hear it?</p>
+        <a class="text-link" href="#tool-lightkeys">Explore LightKeys →</a>
+      </div>
+    </article>
+      </details>
+      <details class="area" id="focus-documentation">
+        <summary><span class="micro">05</span><span class="area-title">Multimodal <em>documentation</em></span>
+          <span class="area-question">Where does one phrase end and the next begin in a dance or a piano performance?<small>Dance · Formal Functions · SALTA</small></span><span class="expand" aria-hidden="true">+</span></summary>
+    <article class="research" id="documentation" aria-labelledby="documentation-title">
+      <div>
+        <p class="eyebrow muted">Dance · Music · Artistic research</p>
+        <h2 id="documentation-title">Dance in <br><em>the archive</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">SALTA · mdw · 2026–2027</p>
+        <p>When does a jump begin? With a breath, a shift of weight or the moment the feet leave the floor?</p>
+        <p>Film a short phrase in rehearsal. Ask the dancer, the choreographer and the musician to mark where the movement begins. With SALTA, they can revisit the same instant through video, movement traces and sound, then annotate where their readings differ.</p>
+        <h3>Watch a phrase unfold</h3>
+        <p>Start with the <a href="https://the-smooth.space/blog/segmentation-test-exp15a/">dance segmentation study ↗</a> from <em>Atlas of Smooth Spaces</em>. Mark the instant you would end a phrase. Watch again, this time following the dancer’s weight rather than the path of a hand. Would you make the same cut?</p>
+        <p>In <a href="https://the-smooth.space/blog/dialogo/"><em>What Dialogue Is Made Of</em> ↗</a>, movement and music offer different ways into Ligeti’s <em>Dialogo</em>. Compare your reading with the artists’ account, or explore the <a href="https://the-smooth.space/blog/segmentation-test-duo/">duo study ↗</a>.</p>
+        <h3>One phone in the studio</h3>
+        <p><a href="https://salta.mdw.ac.at/docs/capturing-data/#phone-access">Set up your phone ↗</a>, sign in through its browser, frame the dancer’s whole body and record a short take with sound. No installation or motion capture studio is needed. Review the take and choose what to save. SALTA processes the uploaded material on the mdw server, where you can compare changes in body position with the sound of a footfall or a musical cue.</p>
+        <p>For a duet, try a wide shot of both dancers and a second view of their hands. With shared capture enabled, several devices can record together. SALTA can suggest an alignment automatically when the timing data is reliable. Check it against a shared cue, such as a clap, and adjust it if needed.</p>
+        <h3>From rehearsal to research archive</h3>
+        <p>Which cues survive when a phrase passes from one dancer to another? Organise takes in the SALTA database, compare them on a common timeline, <a href="https://salta.mdw.ac.at/docs/annotating-segmentation/">annotate the transitions ↗</a> and export your results. For future research, agree with performers on reuse and preserve the original files and annotations in a suitable archive.</p>
+        <p>SALTA grew out of <a id="artacho-mdw" href="https://www.mdw.ac.at/stdw/doktorand-innen/adrian-artacho/">Adrián Artacho’s doctoral research ↗</a> on movement and music. He leads the project at <a href="https://www.mdw.ac.at/61/">mdw – University of Music and Performing Arts Vienna ↗</a>, which hosts the platform. Development is funded through <a href="https://www.clariah.at/en/projects/salta-open-source-tool-and-database-for-the-segmentation-of-multimodal-performances">CLARIAH-AT Kleinprojekte 2025 ↗</a>.</p>
+        <p><a class="text-link" href="https://salta.mdw.ac.at/">Sign in to SALTA ↗</a> · <a href="https://salta.mdw.ac.at/docs/">Read the guide ↗</a></p>
+        <a class="text-link" href="#tool-salta">Try the piano example →</a>
+      </div>
+    </article>
+    <article class="research" id="formal-functions" aria-labelledby="formal-functions-title">
+      <div>
+        <p class="eyebrow muted">Music theory · Performance analysis</p>
+        <h2 id="formal-functions-title">Formal <em>Functions</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">SALTA · Piano performance</p>
+        <p>How much of a piece’s formal structure can we recover from the way a pianist plays it, without giving the algorithm a score?</p>
+        <p>Our starting point is a small group of pianists from <a href="https://muk.ac.at/studienangebot/lehrende/details/klaus-sticken.html">Prof. Klaus Sticken’s class ↗</a> at MUK. In collaboration with <a href="https://muk.ac.at/studienangebot/lehrende/details/laurence-willis.html">Laurence Willis ↗</a> and <a href="https://muk.ac.at/studienangebot/lehrende/details/matea-susic.html">Matea Sušić ↗</a>, <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho ↗</a> is exploring how pianists articulate form in Classical repertoire.</p>
+        <h3>Two readings of a phrase</h3>
+        <p>Take the moment a pianist moves from introducing a musical idea to developing it. An analyst working with William Caplin’s theory might mark a shift from <em>presentation</em> to <em>continuation</em>. Does the pianist change the pace, touch or density of notes at the same point?</p>
+        <p>In the pilot, SALTA looks for changes in the recorded MIDI performance without being trained on formal labels. Willis independently marks local formal boundaries in the score. We then compare where the two sets of boundaries fall. A match tells us where a change occurs. Naming its musical function remains a separate question.</p>
+        <p>The wider multimodal question is which cues carry that structure across performances. Would adding the sound of the piano or the player’s movement reveal transitions that MIDI alone misses?</p>
+        <p>William E. Caplin (2009). <a href="https://williamcaplin.com/download/what-are-formal-functions.pdf"><em>What Are Formal Functions?</em> ↗ PDF</a></p>
+        <p><a class="text-link" href="#tool-salta">Explore SALTA →</a> · <a href="https://salta.mdw.ac.at/docs/methods/midi-features/">MIDI analysis guide ↗</a></p>
+      </div>
+    </article>
+      </details>
     </section>
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="eyebrow muted">01 / Open explorations</p><h2 id="projects-title">Ideas you can<br><em>play with.</em></h2></div><p class="section-intro">Tools, experiments and works in progress.<br>Each project is a door into a different way of listening, making and performing.</p></div>
-      <div class="filter-row"><div id="filters" class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All projects</button><button type="button" data-filter="performance" aria-pressed="false">Performance</button><button type="button" data-filter="learning" aria-pressed="false">Learning</button></div><span id="project-count" class="micro" role="status"></span></div>
+      <div class="section-heading"><div><p class="eyebrow muted">Tools &amp; demos</p><h2 id="projects-title">Ideas you can<br><em>play with.</em></h2></div><p class="section-intro">Try a demo without any equipment, or open the full project. Open Details for equipment, credits and related research.</p></div>
+      <div class="filter-row"><div id="filters">
+        <div class="filters" role="group" aria-label="Filter by use"><span class="micro">Use</span><button type="button" data-filter="all" aria-pressed="true">All uses</button><button type="button" data-filter="performance" aria-pressed="false">Performance</button><button type="button" data-filter="learning" aria-pressed="false">Learning</button><button type="button" data-filter="composition" aria-pressed="false">Composition</button><button type="button" data-filter="analysis" aria-pressed="false">Analysis &amp; documentation</button><button type="button" data-filter="dance" aria-pressed="false">Dance</button></div>
+      </div><span id="project-count" class="micro" role="status"></span></div>
       <div id="projects-grid" class="projects-grid" aria-busy="true"><p class="empty-state">Loading the project collection…</p></div>
       <p id="project-notice" class="feed-note" hidden></p>
-      <noscript><p>Project cards need JavaScript. Open <a href="https://muk-research.github.io/PianoRules/">PianoRules</a> or <a href="https://muk-research.github.io/Tutor/">Tutor</a> directly.</p></noscript>
-      <div class="section-note"><span class="signal-dot" aria-hidden="true"></span><p>Independent projects. One shared space.</p><a class="text-link" href="https://github.com/MUK-research/PORTAL/blob/main/docs/PROJECTS.md">Connect a project <span aria-hidden="true">↗</span></a></div>
+      <noscript><p>Project cards need JavaScript. Open <a href="https://muk-labs.github.io/PianoRules/">PianoRules</a> or <a href="https://muk-labs.github.io/Tutor/">Tutor</a> directly.</p></noscript>
+      <div class="section-note"><span class="signal-dot" aria-hidden="true"></span><p>Students, teachers and collaborators can contribute their own projects.</p><a class="text-link" href="https://github.com/MUK-Labs/PORTAL/blob/main/docs/PROJECTS.md">Connect a project <span aria-hidden="true">↗</span></a></div>
     </section>
-    <section class="events-section" id="events" aria-labelledby="events-title"><div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow muted">02 / Encounters</p><h2 id="events-title">Come <em>closer.</em></h2></div><p class="section-intro">Open doors, shared experiments.<br>Meet the work and the people behind it.</p></div>
-      <div class="events-toolbar"><div class="filters" id="event-filters" role="group" aria-label="Filter events"><button type="button" data-view="upcoming" aria-pressed="true">Upcoming</button><button type="button" data-view="past" aria-pressed="false">Archive</button></div><span class="micro">Times in Vienna · Europe/Vienna</span></div>
-      <div id="events-list" aria-live="polite" aria-busy="true"><p class="empty-state">Loading events…</p></div>
-      <p id="events-note" class="feed-note" hidden></p>
-      <noscript><p>JavaScript is needed to sort events. <a href="./Reference/Eroeffnung_BoesendorferPerformanceLab_Programminfo.pdf">Read the opening programme from 9 June 2026 (PDF).</a></p></noscript>
-    </div></section>
-    <section class="section wrap lab-section" id="lab" aria-labelledby="lab-title">
-      <figure class="lab-image"><img src="./Reference/B%C3%B6sendorfer%20Performance%20Lab_Bewerbungsbild_21052026.jpeg" alt="Bösendorfer Performance Lab event artwork: coloured light trails layered over an audio mixing console." width="1493" height="992" loading="lazy"><figcaption>From the lab’s opening identity <span>Photo: Angelika Maier</span></figcaption></figure>
-      <div class="lab-copy"><p class="eyebrow muted">03 / The meeting point</p><h2 id="lab-title">An instrument.<br><em>Many possibilities.</em></h2><p>At the heart of the Bösendorfer Performance Lab is the Bösendorfer Disklavier Edition: the meeting of a Viennese piano tradition and Yamaha’s Disklavier Enspire technology.</p><p>MUK students and teachers explore its creative possibilities through artistic and scientific work. This portal brings together browser-based tools, experiments and encounters around that practice.</p><div class="address"><span class="micro">Find us</span><p>Otto Wagner Areal · Pavillon 10<br>Baumgartner Höhe 1, 1140 Wien</p></div><a class="text-link" href="https://www.muk.ac.at/owa">MUK at the Otto Wagner Areal <span aria-hidden="true">↗</span></a></div>
-    </section>
+    <aside class="wrap institution" id="lab">
+      <span>Performance Lab · Otto Wagner Areal, Pavillon 10 · Vienna</span>
+      <a class="text-link" href="https://muk.ac.at/en/themuk/muk-at-owa.html">Visit MUK@OWA ↗</a>
+    </aside>
   </main>
-  <footer class="site-footer wrap"><div class="footer-top"><a class="brand" href="./"><span class="brand-name">MUK<span class="at">@</span>OWA<span class="brand-dot"></span></span><span class="brand-caption">Performance Research Lab</span></a><p>Stay curious.<br><em>Keep listening.</em></p><a class="back-top" href="#main" aria-label="Back to top">↑</a></div><div class="footer-bottom"><span>Portal by <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho</a></span><div><a href="https://github.com/MUK-research/PORTAL">Source &amp; documentation ↗</a><a href="./privacy.html">Privacy &amp; credits</a></div><span>Vienna, Austria</span></div></footer>
+  <footer class="site-footer wrap"><div class="footer-top"><a class="brand" href="./"><img src="./assets/muk-black.png" width="86" height="56" alt="MUK"><span>Bösendorfer<br>Performance Lab</span></a><p>Stay curious.<br><em>Keep listening.</em></p><a class="back-top" href="#main" aria-label="Back to top">↑</a></div><div class="footer-bottom"><span>Music and Arts University of the City of Vienna<br>Portal by <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho</a></span><div><a href="https://github.com/MUK-Labs/PORTAL">Source &amp; documentation ↗</a><a href="./privacy.html">Privacy &amp; credits</a></div><span>Vienna, Austria</span></div></footer>
 </body>
 </html>

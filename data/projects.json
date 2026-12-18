@@ -3,35 +3,129 @@
   "projects": [
     {
       "id": "pianorules",
-      "manifest": "https://muk-labs.github.io/PianoRules/portal/metadata.json"
+      "manifest": "https://muk-labs.github.io/PianoRules/portal/metadata.json",
+      "uses": [
+        "composition",
+        "learning"
+      ],
+      "setup": "Browser · No installation · MIDI input · Built-in piano sound",
+      "research": [
+        "digital-preparation",
+        "delegating-attention"
+      ],
+      "intro": "Write simple rules that turn a pianist’s gestures into musical responses."
     },
     {
       "id": "tesserakt",
-      "manifest": "https://adrianartacho.github.io/TesserAkt/portal/metadata.json"
+      "manifest": "https://adrianartacho.github.io/TesserAkt/portal/metadata.json",
+      "uses": [
+        "composition"
+      ],
+      "setup": "Max/MSP · Ableton Live for Max for Live devices",
+      "research": [
+        "digital-preparation",
+        "delegating-attention"
+      ],
+      "intro": "Connect MIDI, OSC and other signals to shape sound, light and video in performance."
     },
     {
       "id": "klavier",
-      "manifest": "https://muk-labs.github.io/Klavier/portal/metadata.json"
+      "manifest": "https://muk-labs.github.io/Klavier/portal/metadata.json",
+      "uses": [
+        "analysis"
+      ],
+      "setup": "Browser · MIDI for live capture",
+      "research": [
+        "expression"
+      ],
+      "collaborator": "sticken",
+      "role": "Piano class",
+      "intro": "Follow the timing, dynamics and articulation of a piano phrase as you play."
     },
     {
       "id": "stargaze",
-      "manifest": "https://muk-labs.github.io/Stargaze/portal/metadata.json"
+      "manifest": "https://muk-labs.github.io/Stargaze/portal/metadata.json",
+      "uses": [],
+      "setup": "Browser · Mouse or webcam gaze control · MIDI for piano playback",
+      "research": [
+        "attention"
+      ],
+      "collaborator": "kerschbaum",
+      "role": "Scientific advisor",
+      "intro": "Turn a gaze across a star map into music for a self-playing piano."
     },
     {
       "id": "tutor",
-      "manifest": "https://muk-labs.github.io/Tutor/portal/metadata.json"
+      "manifest": "https://muk-labs.github.io/Tutor/portal/metadata.json",
+      "uses": [
+        "analysis"
+      ],
+      "setup": "Browser · MIDI keyboard for practice",
+      "research": [
+        "monitored-practice"
+      ],
+      "role": "Pedagogical approach",
+      "collaborator": "margulis",
+      "intro": "Compare your playing with a reference phrase using visual feedback."
     },
     {
       "id": "sound2midi",
-      "manifest": "https://muk-labs.github.io/sound2midi/portal/metadata.json"
+      "manifest": "https://muk-labs.github.io/sound2midi/portal/metadata.json",
+      "uses": [
+        "composition",
+        "learning"
+      ],
+      "setup": "Browser · Microphone or audio input",
+      "research": [
+        "transpositions"
+      ],
+      "intro": "Turn live sound into MIDI notes for a synthesizer or visual performance."
+    },
+    {
+      "id": "lightkeys",
+      "manifest": "https://muk-labs.github.io/LightKeys/portal/metadata.json",
+      "uses": [
+        "composition"
+      ],
+      "setup": "Browser preview · Optional MIDI input · ENTTEC DMX USB Pro for stage lights",
+      "research": [
+        "midi-to-light"
+      ],
+      "intro": "Turn chords into colour and use MIDI controls to shape the light on stage."
     },
     {
       "id": "virtualface",
-      "manifest": "https://muk-labs.github.io/VirtualFace/portal/metadata.json"
+      "manifest": "https://muk-labs.github.io/VirtualFace/portal/metadata.json",
+      "uses": [
+        "composition"
+      ],
+      "setup": "Browser · Touch, mouse or keyboard · Optional MIDI in and out",
+      "research": [
+        "performer-interface",
+        "interface-design"
+      ],
+      "role": "Organ coordination at MUK",
+      "collaborator": "gerschlauer",
+      "intro": "Try different keyboard layouts and hear how the shapes under your fingers guide your musical choices."
     },
     {
       "id": "salta",
-      "manifest": "https://muk-labs.github.io/saltaR/portal/metadata.json"
+      "manifest": "https://muk-labs.github.io/saltaR/portal/metadata.json",
+      "uses": [
+        "analysis",
+        "dance"
+      ],
+      "setup": "Phone or computer · Browser · SALTA sign-in",
+      "research": [
+        "documentation",
+        "formal-functions"
+      ],
+      "platform": {
+        "url": "https://salta.mdw.ac.at/",
+        "profile": "https://www.mdw.ac.at/stdw/doktorand-innen/adrian-artacho/",
+        "description": "Record a dance rehearsal with a smartphone. Compare movement, sound and musical cues on a shared timeline, annotate transitions and organise recordings for future research in the mdw database."
+      },
+      "intro": "Compare movement, sound and MIDI on a shared timeline to explore how dancers and musicians shape a phrase."
     }
   ]
 }

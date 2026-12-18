@@ -1,4 +1,4 @@
-# [Performance Research Lab · MUK@OWA](https://muk-labs.github.io/PORTAL/)
+# [Bösendorfer Performance Lab · MUK@OWA](https://muk-labs.github.io/PORTAL/)
 
 A responsive, dependency-free portal around the Bösendorfer Performance Lab. Dark editorial typography, a full-bleed interactive RGB ribbon field and the supplied event artwork. No framework, external fonts, analytics or runtime API keys.
 
@@ -23,7 +23,7 @@ portal/
 └── index.html
 ```
 
-A project may also include a `portal/README.md` for maintenance notes. The central `data/projects.json` contains only an id and a published `manifest` URL for each project. There is no second copy of their descriptions, thumbnails or credits in the registry. The browser fetches metadata on page load; all relative assets and links resolve beside the project's manifest. After a project's Pages deployment/cache updates, reload the portal to see its new content without editing this repository.
+A project may also include a `portal/README.md` for maintenance notes. The central `data/projects.json` contains filter and setup notes alongside an id and a published `manifest` URL for each project. A platform with a separately maintained demo may provide its own editorial description. The browser fetches metadata on page load; all relative assets and links resolve beside the project's manifest. After a project's Pages deployment/cache updates, reload the portal to see its new content without editing this repository.
 
 - [PianoRules presentation layer](https://github.com/MUK-research/PianoRules/tree/main/portal): choose a chord and switch between cloud/ostinato visual sketches.
 - [Tesserakt 2.0 presentation layer](https://github.com/AdrianArtacho/TesserAkt/tree/main/portal): explore operators, bridges, morphisms and agents through a silent tesseract projection. Its full presentation lives in `site/`.
@@ -31,10 +31,11 @@ A project may also include a `portal/README.md` for maintenance notes. The centr
 - [Stargaze presentation layer](https://github.com/MUK-research/Stargaze/tree/main/portal): a silent, abstract sky-and-gaze sketch introducing a gaze-controlled performance for a self-playing piano. The preview does not use a camera or MIDI; the full application handles those permissions separately.
 - [Tutor presentation layer](https://github.com/MUK-research/Tutor/tree/main/portal): move dynamics, onset timing and duration sliders to explore the feedback cube. The project credits include Jura Margulis's original idea.
 - [sound2midi](https://github.com/MUK-Labs/sound2midi/tree/main/portal) shows how sensitivity affects the notes detected in a simulated phrase.
+- [LightKeys](https://github.com/MUK-Labs/LightKeys/tree/main/portal) compares chord colours and MIDI master brightness in a silent eight-lamp simulation.
 - [VirtualFace](https://github.com/MUK-Labs/VirtualFace/tree/main/portal) lets visitors compare pitches from the Stamm manual with equal temperament. It appears under both Performance and Learning.
-- [SALTA](https://github.com/MUK-Labs/saltaR/tree/main/portal) introduces multimodal performance documentation. Explore one simulated piano take through video frames, audio, MIDI and acceleration. **Open project** launches saltaR, the browser recorder.
+- [SALTA](https://salta.mdw.ac.at/) is the mdw platform for multimodal capture, analysis and documentation. The [recorder repository](https://github.com/MUK-Labs/saltaR/tree/main/portal) supplies only the illustrative piano demo and card assets. The registry’s `platform` object provides the application URL, project description and mdw profile.
 
-The previews are explicitly illustrative: they are not a recording, measurement or a second copy of the full MIDI engine. **Load interactive preview** creates an opaque-origin `sandbox="allow-scripts"` iframe only after a click. No hardware permission, same-origin access, automatic audio, top navigation or popups are granted. Full applications open through **Open project**. The parent validates resize/ready messages against the iframe window and random token, and reports previews that do not signal readiness.
+The previews are explicitly illustrative: they are not a recording, measurement or a second copy of the full MIDI engine. **Try demo** creates an opaque-origin `sandbox="allow-scripts"` iframe only after a click. No hardware permission, same-origin access, automatic audio, top navigation or popups are granted. Full applications open through **Open project**. The parent validates resize/ready messages against the iframe window and random token, and reports previews that do not signal readiness.
 
 **440 Hz is not listed. Its repository is untouched.** Old local illustration assets may remain unused; they are not the source of the connected project cards.
 
@@ -42,19 +43,15 @@ Failed metadata requests leave the available projects usable and show direct pro
 
 [Project contract and onboarding](docs/PROJECTS.md) · [Reusable starter](templates/portal/)
 
-## Events: edit a sheet, not the website
+## Institutional links and collection filters
 
-The default `data/events.json` contains only the documented opening on **9 June 2026**, from the supplied flyer/programme. Upcoming and archived events sort automatically; times display in **Europe/Vienna**, independent of the visitor's timezone.
+The header links to MUK’s event schedule. Update this link when a dedicated lab page is available. Use the original transparent black web logo from the [MUK press centre](https://muk.ac.at/en/themuk/press/download-center/muk-logos.html) with a CSS inversion on dark backgrounds.
 
-For external management, publish one Google Sheets tab as CSV and put its published URL in `data/config.json`. The publishing workflow mirrors it into the deployed JSON on pushes, manual runs and approximately every six hours. Visitors do not contact Google to load events. Only public event information belongs in the sheet. No external spreadsheet is connected until its URL is configured.
-
-If a feed fails, the local `data/events.json` is used with a visible notice. This is not a cache of the last remote success: maintain important local fallback entries. Scheduled GitHub runs are best-effort and can be disabled after repository inactivity.
-
-[Event setup and date conventions](docs/EVENTS.md) · [CSV starter](data/events-template.csv)
+Optional registry fields are `research` (an array of linked article IDs), `uses` (composition, analysis, performance, learning, dance) and `setup` (full application requirements). Uses also match project categories and tags. Demos run without equipment.
 
 ## Publish and test
 
-In **Settings → Pages → Source**, select **GitHub Actions**. The included **Publish portal** workflow validates, builds `_site/`, runs browser checks on push/manual runs, deploys and verifies the public commit. Branch publishing from root bypasses the events build; use Actions to avoid duplicate deployments. Existing source/reference material is preserved, and repository visibility is not changed.
+In **Settings → Pages → Source**, select **GitHub Actions**. The included **Publish portal** workflow validates, builds `_site/`, runs browser checks on push/manual runs, deploys and verifies the public commit. Use Actions to avoid duplicate deployments. Existing source/reference material is preserved, and repository visibility is not changed.
 
 **Registry edits do not require manual compilation.** Commit valid JSON to `main`; the workflow runs the build and deployment. `_site/` is generated and uploaded, not committed. Project counts, numbering and browser-test expectations follow the registry order rather than a fixed four-project list. The build validates IDs, duplicates, manifest URLs and JSON syntax before packaging. Browser checks fail with an endpoint report when a registered public manifest is unavailable.
 
@@ -84,3 +81,10 @@ The venue, opening and instrument description derive from the original PDFs in `
 Technical references: [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia), [stopping input tracks](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/stop), [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [publishing a Google Sheet](https://support.google.com/docs/answer/183965).
 
 Developed by [Adrián Artacho](https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html), researcher at the Music and Arts University of the City of Vienna (MUK).
+
+
+### Preview an unpublished project locally
+
+Run `npm run build -- --preview lightkeys ../../Artacho/LightKeys/portal` and serve `_site` on localhost. This copies only the three presentation files into the local build. Use `npm run build` to restore public URLs. Publish the LightKeys portal folder before deploying its registry entry.
+
+Each tool’s Copy tool link button creates a URL such as `#tool-virtualface`. Opening it selects Tools & demos and opens the available preview.
