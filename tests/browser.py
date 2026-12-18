@@ -114,7 +114,9 @@ with tempfile.TemporaryDirectory() as temp:
         expect(page.locator('#projects')).to_be_hidden()
         page.locator('.switcher a[href="#projects"]').click()
         expect(page.locator('.area>.share-row button')).to_have_count(5)
-        for anchor in ('focus-attention','focus-pedagogy','focus-technology','focus-transmedia','focus-documentation','attention','formal-functions'):
+        expect(page.locator('#focus-technology > #performer-interface')).to_have_count(1)
+        expect(page.locator('.research .share-link')).to_have_count(page.locator('.research').count())
+        for anchor in ('focus-attention','focus-pedagogy','focus-technology','focus-transmedia','focus-documentation','attention','performer-interface','formal-functions'):
             page.goto(url+'#'+anchor)
             expect(page.locator('#'+anchor+' > '+('summary' if anchor.startswith('focus-') else 'div h2')).first).to_be_in_viewport()
             expect(page.locator('#'+anchor)).to_be_visible()
