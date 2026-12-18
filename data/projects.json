@@ -89,7 +89,8 @@
       ],
       "setup": "Browser preview · Optional MIDI input · ENTTEC DMX USB Pro for stage lights",
       "research": [
-        "midi-to-light"
+        "midi-to-light",
+        "driving-attention"
       ],
       "intro": "Turn chords into colour and use MIDI controls to shape the light on stage."
     },

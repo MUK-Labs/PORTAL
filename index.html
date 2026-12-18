@@ -20,7 +20,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="./"><img src="./assets/muk-black.png" width="86" height="56" alt="MUK"><span>Bösendorfer<br>Performance Lab</span></a>
-    <nav aria-label="Main navigation"><a href="#research">Research areas</a><a href="#projects">Tools &amp; demos</a><a href="https://muk.ac.at/en/themuk/muk-at-owa.html">MUK@OWA ↗</a><a href="https://muk.ac.at/en/event-schedule.html">Events ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#research">Research areas</a><a href="#projects">Tools &amp; resources</a><a href="https://muk.ac.at/en/themuk/muk-at-owa.html">MUK@OWA ↗</a><a href="https://muk.ac.at/en/event-schedule.html">Events ↗</a></nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -39,12 +39,12 @@
     </section>
     <nav class="switcher" aria-label="Explore the collection">
       <a href="#research" aria-current="true">Research areas</a>
-      <a href="#projects">Tools &amp; demos</a>
+      <a href="#projects">Tools &amp; resources</a>
     </nav>
     <section id="research" class="wrap" aria-label="Research areas">
       <details class="area" id="focus-attention">
         <summary><span class="micro">01</span><span class="area-title">Attention in <em>performance</em></span>
-          <span class="area-question">How does attention shape a performance, and how do instruments shape attention?<small>Stargaze · VirtualFace · PianoRules · Tesserakt</small></span><span class="expand" aria-hidden="true">+</span></summary>
+          <span class="area-question">How does attention shape a performance, and how do instruments and staging direct it?<small>Stargaze · VirtualFace · PianoRules · Tesserakt · LightKeys</small></span><span class="expand" aria-hidden="true">+</span></summary>
     <article class="research" id="attention" aria-labelledby="attention-title">
       <div>
         <p class="eyebrow muted">Artistic research · Gaze and sound</p>
@@ -91,6 +91,22 @@
         <p>In Tesserakt, an agent can cue, repeat or coordinate musical events. A composer can decide in advance which choices to delegate, which to leave open and when the player can intervene. We explore how those choices redistribute cognitive load and change what performers can hear, imagine and act on together.</p>
         <p><a class="text-link" href="#tool-pianorules">Explore PianoRules →</a> · <a class="text-link" href="#tool-tesserakt">Explore Tesserakt →</a></p>
         <a href="#digital-preparation">How these instruments are prepared →</a>
+      </div>
+    </article>
+    <article class="research" id="driving-attention" aria-labelledby="driving-title">
+      <div>
+        <p class="eyebrow muted">Artistic research · Light and staging</p>
+        <h2 id="driving-title">Driving <em>attention</em></h2>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">LightKeys · The audience’s part</p>
+        <p>A pianist plays a long trill. Across the stage, a second musician takes a breath. Which gesture do you follow? If you see the breath, when does the next phrase begin for you?</p>
+        <p>In dance and theatre, artists often rehearse where the audience will look. What happens when musicians give the same care to staging a phrase as they give to shaping its sound? Listeners choose what to follow, anticipate an entrance and connect gestures across the stage. Those choices are part of the performance.</p>
+        <h3>One passage, three lighting cues</h3>
+        <p>Place the musicians far enough apart that watching one means losing sight of the other. Use LightKeys to turn a MIDI note in the trill into a lighting cue. First, bring the pianist’s hands into focus. On the next take, light the silent partner instead. On the third, let the light arrive on an empty chair between them.</p>
+        <p>Ask audience members to mark the moment they heard the music change. Where were they looking just then? Ask the musicians when they felt the impulse to enter. Did anyone wait for the light?</p>
+        <p><a class="text-link" href="#tool-lightkeys">Explore LightKeys →</a></p>
+        <a href="#midi-to-light">How MIDI becomes stage lighting →</a>
       </div>
     </article>
       </details>
@@ -193,7 +209,8 @@
         <p>What does a machine add to a sound when it tries to write it down?</p>
         <p>This research grew out of teaching and student projects in Electronic Music at MUK. We explore what happens when performers translate sound into another medium in real time.</p>
         <p>For his player piano studies, <a href="https://whitney.org/whitney-stories/player-piano-in-print">Conlon Nancarrow ↗</a> punched patterns into paper rolls that a mechanical piano turned into sound. With sound2midi, we travel in the opposite direction. A microphone picks up sound and the software turns the pitches it detects into MIDI notes on a scrolling piano roll.</p>
-        <p>A sustained voice might break into a flurry of short notes. A faint overtone might register as a second melody. We study these artifacts and experiment with them in performance. Could a singer shape that second melody by changing the colour of a vowel? What if the extra notes controlled a projection?</p>
+        <p>Peter Ablinger’s “talking piano” takes that journey both ways. In <a href="https://ablinger.mur.at/txt_qu3god.html"><cite>Deus Cantando</cite> (2009) ↗</a>, a computer-controlled piano turns recorded speech into patterns of notes. Listen once with your eyes closed, then again while reading the projected text. At what point do you hear the piano speak?</p>
+        <p>With sound2midi, we ask what a performer can do with the parts of a voice that change in translation. A sustained voice might break into a flurry of short notes. A faint overtone might register as a second melody. We study these artifacts and experiment with them in performance. Could a singer shape that second melody by changing the colour of a vowel? What if the extra notes controlled a projection?</p>
         <p>Teaching and student projects · Electronic Music, MUK<br>Software · <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho ↗</a></p>
         <a class="text-link" href="#tool-sound2midi">Explore the related tool · sound2midi →</a>
       </div>
@@ -211,6 +228,7 @@
         <h3>From a voice to a stage</h3>
         <p>Try connecting the MIDI output of <a href="#tool-sound2midi">sound2midi</a> to LightKeys through a virtual MIDI port. Sing a sustained vowel and slowly change its colour. If the detector picks up an overtone, can you see the change in the light before you hear it?</p>
         <a class="text-link" href="#tool-lightkeys">Explore LightKeys →</a>
+        <p><a href="#driving-attention">How lighting directs an audience’s attention →</a></p>
       </div>
     </article>
       </details>
@@ -247,7 +265,8 @@
       <div class="research-copy">
         <p class="eyebrow">SALTA · Piano performance</p>
         <p>How much of a piece’s formal structure can we recover from the way a pianist plays it, without giving the algorithm a score?</p>
-        <p>Our starting point is a small group of pianists from <a href="https://muk.ac.at/studienangebot/lehrende/details/klaus-sticken.html">Prof. Klaus Sticken’s class ↗</a> at MUK. In collaboration with <a href="https://muk.ac.at/studienangebot/lehrende/details/laurence-willis.html">Laurence Willis ↗</a> and <a href="https://muk.ac.at/studienangebot/lehrende/details/matea-susic.html">Matea Sušić ↗</a>, <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho ↗</a> is exploring how pianists articulate form in Classical repertoire.</p>
+        <p>Our starting point is a small group of pianists from <a href="https://muk.ac.at/studienangebot/lehrende/details/klaus-sticken.html">Prof. Klaus Sticken’s class ↗</a> at MUK. We explore how pianists articulate form in Classical repertoire.</p>
+        <p>At MUK · <a href="https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html">Adrián Artacho ↗</a> · <a href="https://muk.ac.at/studienangebot/lehrende/details/katharina-roth.html">Katharina Roth ↗</a> · <a href="https://muk.ac.at/studienangebot/lehrende/details/matea-susic.html">Matea Sušić ↗</a> · <a href="https://muk.ac.at/studienangebot/lehrende/details/laurence-willis.html">Laurence Willis ↗</a></p>
         <h3>Two readings of a phrase</h3>
         <p>Take the moment a pianist moves from introducing a musical idea to developing it. An analyst working with William Caplin’s theory might mark a shift from <em>presentation</em> to <em>continuation</em>. Does the pianist change the pace, touch or density of notes at the same point?</p>
         <p>In the pilot, SALTA looks for changes in the recorded MIDI performance without being trained on formal labels. Willis independently marks local formal boundaries in the score. We then compare where the two sets of boundaries fall. A match tells us where a change occurs. Naming its musical function remains a separate question.</p>
@@ -259,7 +278,7 @@
       </details>
     </section>
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="eyebrow muted">Tools &amp; demos</p><h2 id="projects-title">Ideas you can<br><em>play with.</em></h2></div><p class="section-intro">Try a demo without any equipment, or open the full project. Open Details for equipment, credits and related research.</p></div>
+      <div class="section-heading"><div><p class="eyebrow muted">Tools &amp; resources</p><h2 id="projects-title">Ideas you can<br><em>play with.</em></h2></div><p class="section-intro">Try a demo without any equipment, or open the full project. Open Details for equipment, credits and related research.</p></div>
       <div class="filter-row"><div id="filters">
         <div class="filters" role="group" aria-label="Filter by use"><span class="micro">Use</span><button type="button" data-filter="all" aria-pressed="true">All uses</button><button type="button" data-filter="performance" aria-pressed="false">Performance</button><button type="button" data-filter="learning" aria-pressed="false">Learning</button><button type="button" data-filter="composition" aria-pressed="false">Composition</button><button type="button" data-filter="analysis" aria-pressed="false">Analysis &amp; documentation</button><button type="button" data-filter="dance" aria-pressed="false">Dance</button></div>
       </div><span id="project-count" class="micro" role="status"></span></div>

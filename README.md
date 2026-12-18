@@ -87,4 +87,4 @@ Developed by [Adrián Artacho](https://muk.ac.at/studienangebot/lehrende/details
 
 Run `npm run build -- --preview lightkeys ../../Artacho/LightKeys/portal` and serve `_site` on localhost. This copies only the three presentation files into the local build. Use `npm run build` to restore public URLs. Publish the LightKeys portal folder before deploying its registry entry.
 
-Each tool’s Copy tool link button creates a URL such as `#tool-virtualface`. Opening it selects Tools & demos and opens the available preview.
+Each tool’s Copy tool link button creates a URL such as `#tool-virtualface`. Opening it selects Tools & resources and opens the available preview.

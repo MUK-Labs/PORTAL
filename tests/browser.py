@@ -198,6 +198,10 @@ with tempfile.TemporaryDirectory() as temp:
         expect(page.locator('.project-card')).to_have_count(COUNT)
         if 'lightkeys' in IDS:
             open_details('lightkeys')
+            page.locator('#tool-lightkeys a[href="#driving-attention"]').click()
+            expect(page.locator('#focus-attention #driving-attention h2')).to_be_in_viewport()
+            page.locator('#driving-attention a[href="#tool-lightkeys"]').click()
+            expect(page.locator('#tool-lightkeys')).to_be_focused()
             page.locator('#tool-lightkeys a[href="#midi-to-light"]').click()
             expect(page.locator('#midi-to-light h2')).to_be_in_viewport()
             expect(page.locator('#transpositions')).to_be_visible()
