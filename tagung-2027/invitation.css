@@ -1,0 +1,44 @@
+.hero-copy h1{font-size:clamp(4rem,9vw,9rem)}
+.subtitle{font-size:clamp(1.2rem,2vw,1.9rem);letter-spacing:-.04em;margin:16px 0}
+.hero-description{max-width:39ch}
+.pair{display:grid;grid-template-columns: .9fr 1.1fr;gap:6%}
+.section{border-top:1px solid var(--line)}
+.section h2{font-size:clamp(2.6rem,5vw,5.6rem)}
+.copy,ol{max-width:62ch;line-height:1.65}
+.copy p,details p,li{margin:0 0 1.1em;color:#c3c9c4}
+.copy strong{color:var(--ink)}
+.section a,summary,article em{color:var(--green)}
+.section a:hover,summary:hover{text-decoration:underline}
+.lenses{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;margin-block:48px}
+.lenses article{border-top:1px solid var(--line);padding-top:18px}
+.section h3{margin:12px 0;font-size:clamp(1.45rem,2.1vw,2.2rem);font-weight:400;line-height:1.15;letter-spacing:-.045em}
+summary{cursor:pointer;padding:14px 0}
+details,.bridge{font-size:.92rem}
+li:target{outline:1px solid var(--green);outline-offset:6px}
+ol{padding-left:22px}
+@media(max-width:950px){.lenses{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.pair,.lenses{grid-template-columns:1fr;gap:26px}.hero-copy h1{font-size:clamp(3.6rem,16vw,6rem)}.hero-copy .eyebrow{font-size:.6rem}}
+.perspective-intro{color:#c3c9c4;line-height:1.6;margin:20px 0 0}
+.lenses article>p{line-height:1.55}
+.lenses details{line-height:1.6}
+.lenses summary{font-weight:500;line-height:1.4}
+.lenses details a{text-decoration:underline;text-underline-offset:3px}
+#reading ol{list-style:none;padding:0}
+#reading li{border-top:1px solid var(--line);padding-top:12px;scroll-margin-top:24px}
+.site-header .lang{color:var(--green);border-bottom:1px solid currentColor}
+.copy,li{overflow-wrap:anywhere;hyphens:auto}
+.lenses article{min-width:0}
+@media(max-width:950px){
+  .site-header{height:auto;flex-wrap:wrap;gap:14px;padding-block:20px}
+  .site-header nav{display:flex;flex-wrap:wrap;gap:10px 16px}
+}
+@media(max-width:600px){
+  .site-header nav{width:100%;justify-content:space-between;gap:8px}
+  .site-header nav a[href="../"]{display:none}
+  .site-header nav a.lang{display:inline-block}
+}
+.section :is(h2,h3){hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+.pair>div:first-child,.lenses article,#perspectives{container-type:inline-size}
+.section h2{font-size:min(14cqi,clamp(2.6rem,5vw,5.6rem))}
+.pair h2 em{display:block}
+.lenses h3{font-size:min(12cqi,clamp(1.45rem,2.1vw,2.2rem))}

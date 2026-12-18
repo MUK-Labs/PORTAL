@@ -52,7 +52,7 @@ export async function build(previews=[]) {
   validateRegistry(registry);
   await rm(target,{recursive:true,force:true});await mkdir(target,{recursive:true});
   // Explicit allow-list: never publish .git, workflows, tests or arbitrary local files.
-  for(const name of ['index.html','privacy.html','assets','js','templates','Reference'])
+  for(const name of ['index.html','privacy.html','tagung-2027','assets','js','templates','Reference'])
     await cp(resolve(root,name),resolve(target,name),{recursive:true});
   await writeFile(resolve(target,'.nojekyll'),'');
   await mkdir(resolve(target,'data'));

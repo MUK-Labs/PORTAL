@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101211">
+  <meta name="description" content="An invitation to explore attention through music, dance, theatre and artistic research at MUK in Vienna on 1 October 2027.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="Attention! · Symposium · 1 October 2027 · MUK Vienna">
+  <meta property="og:description" content="Attention in performance and artistic research · Vienna, 1 October 2027">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://muk-labs.github.io/PORTAL/Reference/B%C3%B6sendorfer%20Performance%20Lab_Bewerbungsbild_21052026.jpeg">
+  <title>Attention! · Symposium · 1 October 2027 · MUK Vienna</title>
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="de" href="de.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/field.css">
+  <link rel="stylesheet" href="./invitation.css">
+  <script type="module">
+    import {mountField} from '../js/field.mjs';
+    const languageLink=document.querySelector('.lang');
+    function syncLanguageLink(){
+      languageLink.hash=location.hash;
+    }
+    syncLanguageLink();
+    window.addEventListener('hashchange',syncLanguageLink);
+    const byId=id=>document.getElementById(id);
+    mountField(byId('signal-field'),byId('field'),byId('motion-toggle'));
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../"><img src="../assets/muk-black.png" width="86" height="56" alt="MUK"><span>Bösendorfer<br>Performance Lab</span></a>
+    <nav aria-label="Main navigation"><a href="#perspectives">Six perspectives</a><a href="#invitation">Participation</a><a href="#reading">References</a><a href="../">Lab ↗</a><a class="lang" href="de.html" hreflang="de" lang="de">Deutsch</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal-dot"></span> Symposium · Vienna · <time datetime="2027-10-01">1 October 2027</time></p>
+        <h1 id="hero-title"><em>Attention!</em></h1>
+        <p class="subtitle">Attention in performance and artistic research</p>
+        <p class="hero-description">The symposium examines attention as a condition of performance across four scales of inquiry — individual practice, ensemble coordination, spectatorship and the social distribution of visibility.</p>
+        <div class="hero-actions"><a class="button button-light" href="#perspectives">Six perspectives ↓</a><a class="text-link" href="#invitation">Participation ↓</a></div>
+      </div>
+      <div class="signal-field" id="signal-field">
+        <div class="field-label" aria-hidden="true"><span>01 / SIGNAL FIELD</span><span>MOVE · PLAY · LISTEN</span></div>
+        <canvas id="field" aria-hidden="true"></canvas>
+        <div class="field-bottom"><div class="field-controls" role="group" aria-label="Light field controls"><button id="field-pulse" class="small-button" type="button">Send a pulse ↗</button><button id="field-remix" class="small-button" type="button">Remix ↻</button><button id="microphone-toggle" class="small-button" type="button" aria-pressed="false" aria-describedby="field-status">Enable microphone ○</button><span class="mic-meter-track" aria-hidden="true"><span id="mic-meter"></span></span><button id="motion-toggle" class="small-button" aria-pressed="false" type="button" hidden>Pause motion Ⅱ</button></div><p id="field-status" role="status">Move to bend · click or tap for a pulse. Microphone is off.</p></div>
+      </div>
+
+    </section>
+    <section class="wrap section" id="perspectives">
+      <p class="eyebrow muted">01 / Six perspectives</p>
+      <h2>Attention as <em>artistic material</em></h2>
+      <p class="perspective-intro">As artists increasingly work with AI systems, they can generate more musical material and run more processes in parallel. The symposium starts from the proposition that the attention any one person can devote to listening, judging and responding cannot scale in the same way. In a performance shared by human and non-human agents, this limit may reveal something fundamental about what it means to be human.</p>
+      <p class="perspective-intro">In the performing arts, attention is both an artistic material and a commodity. We compose with it, depend on one another for it and compete for it. Its scarcity informs decisions that rarely name it explicitly, from how many simultaneous lines a composer writes and whose cues an ensemble follows to which artists a cultural institution gives a public platform. Attention thus connects the practice of performance with the politics of cultural life.</p>
+      <p class="perspective-intro">A performer may read a score while listening for a partner’s breath. The score, a recording of the performer’s gaze and the performer’s account of that passage offer different kinds of evidence. The six perspectives below examine how artists organise attention and how artistic research can investigate the discrepancies between intention, observable action and experience.</p>
+      <div class="lenses">
+        <article>
+          <span class="micro">01</span><h3>Mapping <em>attention</em></h3>
+          <p>As an ensemble grows, each performer may need to follow several people, instruments and cues at once. We aim to develop time-based diagrams of attentional flow that researchers can compare across performances.</p>
+          <details><summary>Mapping demands, allocation and effort</summary>
+            <p>Adrián Artacho’s <em>Evolving attention fields</em> prototype borrows the logic of a signal-flow diagram. Directed lines connect performers to what they attend to, including their own movements. A pianist might read the score, listen for a dancer’s breath and monitor pedal pressure at the same time.</p>
+            <p>For each passage, we propose two layers. One records what the task requires. The other shows where performers recall directing their attention. Line weights indicate the relative emphasis each performer reports. A separate rating records the strain of maintaining or switching focus. A brief cue can demand considerable effort.</p>
+            <p>Building on the collaborative approach of <a href="#ref-1">Artacho, Horstmeyer &amp; Pilgrim (2026)</a>, performers would review the maps together against synchronised video and musical events. Each annotation would retain its source and uncertainty. The prototype uses simulated data. Gaze and MIDI traces alone cannot establish attention or effort.</p>
+          </details>
+        </article>
+        <article>
+          <span class="micro">02</span><h3>Composing <em>attention</em></h3>
+          <p>A score can distribute perceptual tasks among performers. Instructions to follow a breath, a change in timbre or the distance between bodies may alter the phrasing of otherwise identical material.</p>
+          <details><summary>Scoring perceptual relations</summary>
+            <p>Pauline Oliveros’s <a href="#ref-7">Deep Listening</a> practice and the interdisciplinary scoring procedures of <a href="#ref-2">Cocker et al. (2019)</a> offer distinct precedents for treating the act of attending as artistic material.</p>
+            <p>Comparing versions of a passage with different listening instructions would allow us to trace how a private shift of focus becomes audible or visible to others. A recurring figure, for instance, may allow listeners to rejoin a musical process after attending elsewhere.</p>
+          </details>
+        </article>
+        <article>
+          <span class="micro">03</span><h3>Commanding <em>attention</em></h3>
+          <p>How far does shared authorship extend to the coordination of an ensemble? The musician who initiates a change may depend on others to anticipate and accommodate it.</p>
+          <details><summary>Authority and coordination</summary>
+            <p><a href="#ref-3">Arias (2025)</a> examines how iterative feedback shapes decisions and authorship in collaborations between composers and performers. We extend this inquiry to rehearsal agreements about who may initiate, defer or contest a change.</p>
+            <p>One comparison concerns a transition cued by a designated leader and the same transition negotiated collectively. In each version, whose timing can vary freely, who must continuously monitor the others, and whose adjustment ultimately makes the transition possible?</p>
+          </details>
+        </article>
+        <article>
+          <span class="micro">04</span><h3>Driving <em>attention</em></h3>
+          <p>Composition, interpretation and staging jointly shape what an audience perceives as foreground. An inner voice may emerge through a change of register, a player’s articulation or the position of the instrument in the room.</p>
+          <details><summary>The concert layout as an artistic decision</summary>
+            <p>A composer may specify the placement of the ensemble in the score. Performers may arrive at a layout through rehearsal. Distributing the players around the audience changes the balance of sound, sightlines and the cues available to anticipate an entry. How do performers adapt their phrasing in response?</p>
+            <p>We propose rehearsing the same passage in a frontal layout and with the ensemble dispersed. Listeners and performers would independently describe when a particular line came to the fore. A further comparison could examine how a lighting change reinforces or counters that effect, drawing on <a href="#ref-8">Graham’s (2018)</a> analysis of light as dramaturgy.</p>
+            <p><a href="../#driving-attention">Staging study ↗</a> · <a href="../#tool-lightkeys">LightKeys ↗</a></p>
+          </details>
+        </article>
+        <article>
+          <span class="micro">05</span><h3>Delegating <em>attention</em></h3>
+          <p>Performers can delegate tasks to an instrument, an algorithm or an agent. The central distinction concerns the scope of delegation. Who decides what happens next, when it happens and whether to intervene?</p>
+          <details><summary>From task execution to decision-making</summary>
+            <p><a href="#ref-5">Magnusson (2009)</a> describes instruments as cognitive extensions. We propose comparing three arrangements. A Disklavier repeats a fixed figure. An algorithm varies its timing according to a rule. An agent decides whether to reintroduce the figure in response to another player.</p>
+            <p>Each arrangement changes what the performer can attend to. Time gained for listening to a partner may be spent checking the outcome, anticipating the system’s next action or preparing to override it.</p>
+            <p><a href="#ref-9">Miles et al. (2025)</a> examine how one improvising musician understood the robotic arm RAMI at different moments as a score and as a dancer. For the symposium, we ask how performers can anticipate, reject or revise a system’s suggestions while remaining engaged with an ensemble.</p>
+            <p><a href="../#delegating-attention">Delegation in ensemble performance ↗</a></p>
+          </details>
+        </article>
+        <article>
+          <span class="micro">06</span><h3>Hijacking <em>attention</em></h3>
+          <p>Competition for public attention has a counterpart in performance. The power to interrupt, amplify or repeat a signal affects whose contribution remains perceptible.</p>
+          <details><summary>The politics of spectatorship</summary>
+            <p><a href="#ref-10">Crary (1999)</a> situates modern forms of attention historically. <a href="#ref-4">Bishop (2024)</a> examines changing conventions of spectatorship in contemporary art. Together these perspectives invite scrutiny of why sustained concentration counts as evidence of engagement in some settings.</p>
+            <p>Following <a href="#ref-6">Citton (2019)</a>, we consider how a shared environment distributes the capacity to attend. When several events compete for the foreground, the freedom to move between them can become an obligation to keep searching. Who can afford to disregard a cue, and whose contribution disappears when others do?</p>
+          </details>
+        </article>
+      </div>
+      <p class="bridge">Related work at the lab · <a href="../#attention">Gaze and performance</a> · <a href="../#tool-pianorules">PianoRules</a></p>
+    </section>
+    <section class="wrap section pair" id="invitation">
+      <div><p class="eyebrow muted">02 / Invitation</p><h2>Format and <em>participation</em></h2></div>
+      <div class="copy">
+        <p>We invite artists, researchers and students to the Music and Arts University of the City of Vienna (MUK) on <strong>1 October 2027</strong>. The symposium brings practices in music, dance, theatre and design into dialogue with research on attention.</p>
+        <p>Short presentations, demonstrations and moderated discussion will focus on specific episodes from artistic practice. Of particular interest are differences between what performers intended, what observers recorded and what participants experienced. These differences provide a basis for comparing methods across disciplines.</p>
+        <h3>Contributions</h3>
+        <p>Please reply to your invitation with a brief description of a rehearsal, performance or research example relevant to one or more of the six perspectives. Indicate whether you would prefer to present, demonstrate or participate in the discussion. A few sentences are sufficient at this stage.</p>
+      </div>
+    </section>
+    <section class="wrap section pair" id="organisation">
+      <div><p class="eyebrow muted">03 / MUK Vienna</p><h2>Organisation and <em>support</em></h2></div>
+      <div class="copy">
+        <p>Organised by the <a href="https://muk.ac.at/en/programmes/faculty-of-music/keyboard-instruments-conducting-composition.html">Department for Keyboard Instruments, Conducting and Composition ↗</a> at MUK.</p>
+        <p><a href="https://muk.ac.at/en/programmes/lecturers/lecturers-curriculum-vitae/helga-arias.html">Helga Arias ↗</a>, Head of Department<br><a href="https://muk.ac.at/en/programmes/lecturers/lecturers-curriculum-vitae/adrian-artacho.html">Adrián Artacho ↗</a>, artistic researcher</p>
+        <p>With special thanks to <a href="https://muk.ac.at/en/themuk/muk-at-owa.html">Angelika Maier ↗</a> (MUK@OWA) for her invaluable collaboration with the Bösendorfer Performance Lab.</p>
+        <p>With the support of MUK’s <a href="https://muk.ac.at/en/zwf/zwf-mission-statement.html" lang="de">Zentrum für Wissenschaft und Forschung (ZWF) ↗</a>.</p>
+      </div>
+    </section>
+    <section class="wrap section pair" id="reading">
+      <div><p class="eyebrow muted">04 / References</p><h2>Selected <em>bibliography</em></h2></div>
+      <ol lang="en">
+        <li id="ref-3">Helga Arias (2025)<br><a href="https://www.researchcatalogue.net/view/3954450/3954451">Composing the Politics of Musical Creation: The Composer as the Mediator of Collaborative Work Interactions · Doctoral exposition, Anton Bruckner Privatuniversität ↗</a></li>
+        <li id="ref-1">Adrián Artacho, Leonhard Horstmeyer &amp; Hanne Pilgrim (2026)<br><a href="https://forum-online.be/en/issues/april-2026/mapping-smooth-spaces">Mapping smooth spaces. A co-creation methodology for interdisciplinary artistic practice · FORUM+ 33(1), 4–13 ↗</a></li>
+        <li id="ref-4">Claire Bishop (2024)<br><a href="https://www.penguinrandomhouse.com/books/733950/disordered-attention-by-claire-bishop/9781804292884/">Disordered Attention: How We Look at Art and Performance Today · Verso ↗</a></li>
+        <li id="ref-7">The Center for Deep Listening, Rensselaer (n.d.)<br><a href="https://www.deeplistening.rpi.edu/deep-listening/">Deep Listening · With an excerpt by Pauline Oliveros ↗</a></li>
+        <li id="ref-6">Yves Citton (2019)<br><a href="https://www.yvescitton.net/wp-content/uploads/2020/08/Citton-AttentionalAgencyEnvironmental-2019.pdf">Attentional Agency Is Environmental Agency · In W. Doyle &amp; C. Roda (eds.), Communication in the Age of Attention Scarcity, 21–32. Palgrave Macmillan · PDF ↗</a></li>
+        <li id="ref-2">Emma Cocker, Nikolaus Gansterer, Mariella Greil &amp; Simona Koch (2019)<br><a href="https://www.researchcatalogue.net/view/462390/462391">Choreo-graphic Figures: Scoring Aesthetic Encounters · Journal for Artistic Research 18 ↗</a></li>
+        <li id="ref-10">Jonathan Crary (1999)<br><a href="https://www.penguinrandomhouse.com/books/656736/suspensions-of-perception-by-jonathan-crary/">Suspensions of Perception: Attention, Spectacle, and Modern Culture · MIT Press ↗</a></li>
+        <li id="ref-8">Katherine Graham (2018)<br><a href="https://doi.org/10.1080/10486801.2017.1412953">In the Shadow of a Dancer: Light as Dramaturgy in Contemporary Performance · Contemporary Theatre Review 28(2), 196–209 ↗</a> · <a href="https://openalex.org/works/W2808126013">OpenAlex ↗</a></li>
+        <li id="ref-5">Thor Magnusson (2009)<br><a href="https://doi.org/10.1017/S1355771809000272">Of Epistemic Tools: Musical Instruments as Cognitive Extensions · Organised Sound 14(2), 168–176 ↗</a></li>
+        <li id="ref-9">Oliver Miles, Adrian Hazzard, Solomiya Moroz, Laura Bishop &amp; Craig Vear (2025)<br><a href="https://doi.org/10.1145/3771594.3771600">Meaningful Interactions in Human-AI Musicking · Proceedings of the 20th International Audio Mostly Conference, 58–69. ACM ↗</a> · <a href="https://openalex.org/works/W7115006699">OpenAlex ↗</a></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><div class="footer-bottom"><a href="../">← Bösendorfer Performance Lab</a><a href="../privacy.html">Privacy &amp; credits</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
