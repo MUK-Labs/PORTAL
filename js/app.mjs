@@ -209,7 +209,7 @@ for(const area of document.querySelectorAll('.area')){
 function navigate(){
   const hash=location.hash;
   const target=document.getElementById(hash.slice(1));
-  const tools=hash==='#projects'||hash.startsWith('#tool-');
+  const tools=!target?.closest('#research');
   $('#projects').hidden=!tools;
   $('#research').hidden=tools;
   for(const a of document.querySelectorAll('.switcher a')){
