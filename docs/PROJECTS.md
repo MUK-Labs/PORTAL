@@ -31,7 +31,7 @@ Replace the template's title, description, image, people and links. Adapt the se
   "previewAlt": "Describe the image for screen-reader users.",
   "embed": "./index.html",
   "project": "../",
-  "repository": "https://github.com/MUK-research/PianoRules",
+  "repository": "https://github.com/MUK-Labs/PianoRules",
   "documentation": "../docs/",
   "publication": null
 }
@@ -62,7 +62,7 @@ The manifest server must permit public cross-origin reads, for example `Access-C
 
 ## 4. Interactive previews
 
-A preview is fetched only after **Try demo** is clicked. Keep it compact, responsive and silent. Full hardware/MIDI applications belong behind Open project, outside the frame.
+Selecting **Interactive** or following a direct tool link replaces the thumbnail with the interactive view. Selecting **Interactive** again restores the thumbnail. The optional registry field `interactiveHint` replaces the card summary while the interactive view is open. Briefly describe what the tool does and illustrate its artistic, pedagogical or research potential with a concrete example. Keep control instructions in the embedded view. Keep the view compact, responsive and silent. **Open details** links to the project’s own site.
 
 The iframe has `sandbox="allow-scripts"` only. It has an opaque origin even when the project and portal share a `muk-labs.github.io` host. Do not add `allow-same-origin`. Camera, microphone, MIDI, geolocation and autoplay are denied; popups, forms and top navigation are not enabled. Prefer inline CSS/classic JavaScript; module imports, storage and fetches that assume a normal origin may fail. The main portal's opt-in microphone is separate and never delegated to these frames.
 
@@ -77,7 +77,7 @@ parent.postMessage({
 }, '*');
 ```
 
-The initial height is 270 px; resizing is clamped to 180–520 px. The parent checks both the source iframe window and its random token. No ready signal within ten seconds produces a notice; Open project remains available. These messages contain no private information.
+The initial height is 270 px; resizing is clamped to 180–520 px. The parent checks both the source iframe window and its random token. If the view takes more than ten seconds to signal readiness, the portal shows a notice and keeps the project link available. These messages contain no private information.
 
 The parent sends `{type:'prl:visibility', token, active:boolean}` when visibility or global motion changes. A preview should verify `event.source === parent` and the token, and pause its animation when inactive. Also honor the initial `motion` query parameter and document visibility. Closing a preview or changing filters destroys the frame. A parent cannot force arbitrary third-party scripts to honor a pause message; review content before registering it.
 
@@ -87,8 +87,8 @@ A host's frame restrictions can block a preview, so always retain the full proje
 
 Display order follows the registry.
 
-1. **PianoRules** owns its metadata, SVG and silent chord-pattern sketch in [PianoRules/portal](https://github.com/MUK-research/PianoRules/tree/main/portal).
-2. **Tesserakt 2.0** owns its metadata, four-colour SVG and interactive tesseract sketch in [TesserAkt/portal](https://github.com/AdrianArtacho/TesserAkt/tree/main/portal). Its Pages artifact publishes `portal/` and the full presentation at `site/`.
+1. **PianoRules** owns its metadata, SVG and silent phrase memory illustration in [PianoRules/portal](https://github.com/MUK-Labs/PianoRules/tree/main/portal). A virtual keyboard simulates MIDI input. The piano roll compares the performer’s phrase with the Disklavier’s response as the rule changes.
+2. **Tesserakt 2.0** owns its metadata, thumbnail and interactive tesseract sketch in [TesserAkt/portal](https://github.com/AdrianArtacho/TesserAkt/tree/main/portal). Its Pages artifact publishes `portal/` and the full presentation at `site/`.
 3. **Expressive Performance Lab** owns its metadata, RGB feature-curve SVG and interactive phrase/Worm sketch in [Klavier/portal](https://github.com/MUK-research/Klavier/tree/main/portal). Its `learning` category and `Performance` tag place it in both filters; the full MIDI app is unchanged.
 4. **Stargaze** owns its metadata, celestial/gaze SVG and silent path sketch in [Stargaze/portal](https://github.com/MUK-research/Stargaze/tree/main/portal). It is a `performance` prototype. The embedded sketch uses neither a camera nor MIDI; the full gaze-controlled instrument opens separately.
 5. **Tutor** owns its metadata, SVG and interactive axis sketch in [Tutor/portal](https://github.com/MUK-research/Tutor/tree/main/portal). Its Pages workflow explicitly copies this folder into the public artifact.

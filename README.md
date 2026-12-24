@@ -23,9 +23,9 @@ portal/
 └── index.html
 ```
 
-A project may also include a `portal/README.md` for maintenance notes. The central `data/projects.json` contains filter and setup notes alongside an id and a published `manifest` URL for each project. A platform with a separately maintained demo may provide its own editorial description. The browser fetches metadata on page load; all relative assets and links resolve beside the project's manifest. After a project's Pages deployment/cache updates, reload the portal to see its new content without editing this repository.
+A project may also include a `portal/README.md` for maintenance notes. The central `data/projects.json` contains filter and setup notes alongside an id and a published `manifest` URL for each project. A platform with a separately maintained illustration may provide its own editorial description. The browser fetches metadata on page load; all relative assets and links resolve beside the project's manifest. After a project's Pages deployment/cache updates, reload the portal to see its new content without editing this repository.
 
-- [PianoRules presentation layer](https://github.com/MUK-research/PianoRules/tree/main/portal): choose a chord and switch between cloud/ostinato visual sketches.
+- [PianoRules](https://github.com/MUK-Labs/PianoRules/tree/main/portal) pairs a performer’s phrase with the Disklavier’s reply. Play the on-screen piano and vary the rule that determines when and how the instrument answers.
 - [Tesserakt 2.0 presentation layer](https://github.com/AdrianArtacho/TesserAkt/tree/main/portal): explore operators, bridges, morphisms and agents through a silent tesseract projection. Its full presentation lives in `site/`.
 - [Expressive Performance Lab presentation layer](https://github.com/MUK-research/Klavier/tree/main/portal): shape a dynamic arc and timing sway, following illustrative feature curves and a fading Performance Worm. It appears under Learning and Performance; its full MIDI app stays at the Klavier root.
 - [Stargaze presentation layer](https://github.com/MUK-research/Stargaze/tree/main/portal): a silent, abstract sky-and-gaze sketch introducing a gaze-controlled performance for a self-playing piano. The preview does not use a camera or MIDI; the full application handles those permissions separately.
@@ -33,9 +33,9 @@ A project may also include a `portal/README.md` for maintenance notes. The centr
 - [sound2midi](https://github.com/MUK-Labs/sound2midi/tree/main/portal) shows how sensitivity affects the notes detected in a simulated phrase.
 - [LightKeys](https://github.com/MUK-Labs/LightKeys/tree/main/portal) compares chord colours and MIDI master brightness in a silent eight-lamp simulation.
 - [VirtualFace](https://github.com/MUK-Labs/VirtualFace/tree/main/portal) lets visitors compare pitches from the Stamm manual with equal temperament. It appears under both Performance and Learning.
-- [SALTA](https://salta.mdw.ac.at/) is the mdw platform for multimodal capture, analysis and documentation. The [recorder repository](https://github.com/MUK-Labs/saltaR/tree/main/portal) supplies only the illustrative piano demo and card assets. The registry’s `platform` object provides the application URL, project description and mdw profile.
+- [SALTA](https://salta.mdw.ac.at/) is the mdw platform for multimodal capture, analysis and documentation. The [recorder repository](https://github.com/MUK-Labs/saltaR/tree/main/portal) supplies only the piano illustration and card assets. The registry’s `platform` object provides the application URL, project description and mdw profile.
 
-The previews are explicitly illustrative: they are not a recording, measurement or a second copy of the full MIDI engine. **Try demo** creates an opaque-origin `sandbox="allow-scripts"` iframe only after a click. No hardware permission, same-origin access, automatic audio, top navigation or popups are granted. Full applications open through **Open project**. The parent validates resize/ready messages against the iframe window and random token, and reports previews that do not signal readiness.
+The interactive illustrations show how a tool works without running its full engine. Choosing **Interactive** or following a direct tool link replaces the static image with an opaque-origin `sandbox="allow-scripts"` iframe. No hardware permission, same-origin access, automatic audio, top navigation or popups are granted. Select **Interactive** again to restore the image. **Open details** leads to the project’s own site. The separate **Setup, credits & research** section includes repository and documentation links where available. The parent validates resize/ready messages against the iframe window and random token, and reports previews that do not signal readiness.
 
 **440 Hz is not listed. Its repository is untouched.** Old local illustration assets may remain unused; they are not the source of the connected project cards.
 
@@ -47,7 +47,7 @@ Failed metadata requests leave the available projects usable and show direct pro
 
 The header links to MUK’s event schedule. Update this link when a dedicated lab page is available. Use the original transparent black web logo from the [MUK press centre](https://muk.ac.at/en/themuk/press/download-center/muk-logos.html) with a CSS inversion on dark backgrounds.
 
-Optional registry fields are `research` (an array of linked article IDs), `uses` (composition, analysis, performance, learning, dance) and `setup` (full application requirements). Uses also match project categories and tags. Demos run without equipment.
+Use `interactiveHint` for a short paragraph describing what the tool does and how artists or researchers might use it. Other optional registry fields are `research` (an array of linked article IDs), `uses` (composition, analysis, performance, learning, dance) and `setup` (full application requirements). Uses also match project categories and tags. Illustrations run without equipment.
 
 ## Publish and test
 

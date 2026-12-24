@@ -1,9 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { safeURL, normaliseProject, parseCSV, parseEventTime, midnightVienna, normaliseEvents, selectEvents, eventState, eventTimeLabel, fetchText } from '../js/core.mjs';
+import { safeURL, sourceLabel, normaliseProject, parseCSV, parseEventTime, midnightVienna, normaliseEvents, selectEvents, eventState, eventTimeLabel, fetchText } from '../js/core.mjs';
 import { resolveEventFeed, validateRegistry } from '../scripts/build.mjs';
 const base='https://example.org/Project/portal/metadata.json';
+test('repository labels distinguish code repositories from other sources',()=>{
+  assert.equal(sourceLabel('https://github.com/MUK-Labs/PORTAL/'),'Repository');
+  assert.equal(sourceLabel('https://example.org/music.git'),'Repository');
+  assert.equal(sourceLabel('https://github.com/MUK-Labs/PORTAL/blob/main/README.md'),'Source');
+  assert.equal(sourceLabel('https://muk-labs.github.io/PORTAL/'),'Source');
+});
 const project={version:1,title:'A project',project:'../',preview:'./preview.svg',embed:'./index.html'};
 const event={id:'one',title:'Opening',start:'2026-06-09T10:00:00+02:00',end:'2026-06-09T16:30:00+02:00'};
 

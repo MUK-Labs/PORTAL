@@ -13,7 +13,8 @@
         "digital-preparation",
         "delegating-attention"
       ],
-      "intro": "Write simple rules that turn a pianist’s gestures into musical responses."
+      "intro": "Explore the compositional affordances of the self-playing piano by programming algorithmic MIDI transformations in controlled natural language.",
+      "interactiveHint": "PianoRules provides a controlled natural language for composing interactions between a performer and a Disklavier. A pause in the performer’s MIDI input can prompt the piano to answer a phrase in retrograde, with changes to register, timing and dynamics."
     },
     {
       "id": "tesserakt",
@@ -26,7 +27,8 @@
         "digital-preparation",
         "delegating-attention"
       ],
-      "intro": "Connect MIDI, OSC and other signals to shape sound, light and video in performance."
+      "intro": "Use this modular Max for Live library to compose real-time MIDI transformations that link a performer’s gestures to sound, image and light.",
+      "interactiveHint": "Tesserakt transforms MIDI structures in real time and supports mappings between MIDI and other formats, including Open Sound Control (OSC). Composers can define how nuances of a performer’s phrasing shape the rhythm and harmonic texture of the system’s response."
     },
     {
       "id": "klavier",
@@ -40,7 +42,8 @@
       ],
       "collaborator": "sticken",
       "role": "Piano class",
-      "intro": "Follow the timing, dynamics and articulation of a piano phrase as you play."
+      "intro": "Analyse how pianists shape a phrase by comparing timing, dynamics and articulation across MIDI recordings of the same passage.",
+      "interactiveHint": "Expressive Performance Lab visualises a pianist’s timing, dynamics and articulation from MIDI data. Comparing two interpretations of the same passage can reveal how a crescendo and a slight slowing of tempo interact to shape a phrase."
     },
     {
       "id": "stargaze",
@@ -53,7 +56,8 @@
       ],
       "collaborator": "kerschbaum",
       "role": "Scientific advisor",
-      "intro": "Turn a gaze across a star map into music for a self-playing piano."
+      "intro": "Explore gaze as a musical gesture by mapping eye movements across a star chart to melody and harmony on a self-playing piano.",
+      "interactiveHint": "Stargaze translates eye movements across a star map into melodies and harmonies for a self-playing piano. The path of the performer’s gaze and the time spent on each star become musical parameters, making the act of looking audible."
     },
     {
       "id": "tutor",
@@ -67,7 +71,8 @@
       ],
       "role": "Pedagogical approach",
       "collaborator": "margulis",
-      "intro": "Compare your playing with a reference phrase using visual feedback."
+      "intro": "Use visual feedback in piano practice to compare keystroke timing, velocity and duration with a reference performance.",
+      "interactiveHint": "Tutor compares a pianist’s keystrokes with a reference performance in terms of timing, dynamics and duration. A student working on legato can distinguish an early release of one key from a delayed attack on the next."
     },
     {
       "id": "sound2midi",
@@ -80,7 +85,8 @@
       "research": [
         "transpositions"
       ],
-      "intro": "Turn live sound into MIDI notes for a synthesizer or visual performance."
+      "intro": "Derive MIDI sequences from pitches detected in live audio for use in electroacoustic composition and audiovisual performance.",
+      "interactiveHint": "sound2midi converts pitches detected in live audio into MIDI notes. Singers can explore how subtle changes in the colour of a sustained vowel lead the software to register overtones as a second melodic line."
     },
     {
       "id": "lightkeys",
@@ -93,7 +99,8 @@
         "midi-to-light",
         "driving-attention"
       ],
-      "intro": "Turn chords into colour and use MIDI controls to shape the light on stage."
+      "intro": "Explore the dramaturgy of stage lighting by mapping MIDI events to changes in colour, intensity and movement.",
+      "interactiveHint": "LightKeys translates MIDI notes and control messages into DMX lighting cues. A pianist’s trill can illuminate a silent partner, allowing artists to explore how a shift in visual attention shapes the audience’s anticipation of a musical entrance."
     },
     {
       "id": "virtualface",
@@ -108,7 +115,8 @@
       ],
       "role": "Organ coordination at MUK",
       "collaborator": "gerschlauer",
-      "intro": "Try different keyboard layouts and hear how the shapes under your fingers guide your musical choices."
+      "intro": "Examine how alternative keyboard layouts for the enharmonic organ influence fingering, chord voicing and improvisation.",
+      "interactiveHint": "VirtualFace offers alternative keyboard layouts for playing an enharmonic organ via MIDI. By keeping the tuning constant, performers can investigate how the spatial arrangement of pitches favours particular chord voicings and melodic gestures."
     },
     {
       "id": "salta",
@@ -127,7 +135,8 @@
         "profile": "https://www.mdw.ac.at/stdw/doktorand-innen/adrian-artacho/",
         "description": "Record a dance rehearsal with a smartphone. Compare movement, sound and musical cues on a shared timeline, annotate transitions and organise recordings for future research in the mdw database."
       },
-      "intro": "Compare movement, sound and MIDI on a shared timeline to explore how dancers and musicians shape a phrase."
+      "intro": "Analyse how musical and choreographic phrases align or diverge by annotating synchronised video, audio, movement data and MIDI.",
+      "interactiveHint": "SALTA aligns video, audio, movement data and MIDI on a shared timeline. By comparing independent annotations, dancers and musicians can investigate whether a shift of weight and a musical accent mark the same phrase boundary."
     }
   ]
 }

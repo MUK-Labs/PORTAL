@@ -1,4 +1,4 @@
-import { fetchJSON, normaliseProject, safeURL } from './core.mjs';
+import { fetchJSON, normaliseProject, safeURL, sourceLabel } from './core.mjs';
 import { mountField } from './field.mjs';
 const $ = selector => document.querySelector(selector);
 const base = new URL('../', import.meta.url);
@@ -23,33 +23,55 @@ document.addEventListener('visibilitychange',notifyFrames);
 window.addEventListener('message',e=>{
   for(const [frame,record] of frames){
     if(e.source!==frame.contentWindow||e.data?.token!==record.token)continue;
-    if(e.data.type==='prl:ready'){clearTimeout(record.timer);record.note.textContent='Interactive sketch supplied by the project. Open the full project above to use your equipment.';}
+    if(e.data.type==='prl:ready'){
+      clearTimeout(record.timer);
+      record.note.hidden=true;
+      record.note.textContent='';
+      frame.parentElement.setAttribute('aria-busy','false');
+    }
     if(e.data.type==='prl:resize'&&Number.isFinite(e.data.height))frame.style.height=`${Math.max(180,Math.min(520,e.data.height))}px`;
   }
 });
-function destroyFrames(){for(const [frame,r] of frames){r.observer.disconnect();clearTimeout(r.timer);frame.remove();}frames.clear();}
-function togglePreview(project, card, button) {
+function removeFrame(frame) {
+  const record=frames.get(frame);
+  record.observer.disconnect();
+  clearTimeout(record.timer);
+  frames.delete(frame);
+  frame.remove();
+}
+function togglePreview(project, card, button, visual) {
   const existing=card.querySelector('.embed-region');
-  if(existing){const frame=existing.querySelector('iframe');frames.get(frame)?.observer.disconnect();clearTimeout(frames.get(frame)?.timer);frames.delete(frame);existing.remove();button.textContent=project.platform?'Piano demo ▷':'Try demo ▷';button.setAttribute('aria-expanded','false');return;}
+  button.setAttribute('aria-expanded',String(!existing));
+  button.title=existing?'Show interactive view':'Return to the static image';
+  if(existing){
+    removeFrame(existing.querySelector('iframe'));
+    existing.replaceWith(visual);
+    card.scrollIntoView({block:'nearest',behavior:'instant'});
+    return;
+  }
   const region=element('div','embed-region'), frame=document.createElement('iframe');
+  region.setAttribute('aria-busy','true');
   const token=crypto.randomUUID(), url=new URL(project.embed);
   url.searchParams.set('prlToken',token);url.searchParams.set('motion',motion?'on':'off');url.searchParams.set('embed','1');
-  frame.title=`${project.title} — interactive preview`;
+  frame.title=`${project.title} — interactive view`;
   // Opaque origin, no parent access, no popups, forms, navigation or hardware permissions.
   frame.setAttribute('sandbox','allow-scripts');
   frame.setAttribute('allow',"camera 'none'; microphone 'none'; geolocation 'none'; midi 'none'; autoplay 'none'");
   frame.referrerPolicy='no-referrer';frame.loading='lazy';frame.src=url.href;
   const observer=new IntersectionObserver(notifyFrames);
-  const note=element('p','','Loading the project preview…');
-  const timer=setTimeout(()=>{note.textContent='No ready signal from this preview. If it is blank, open the full project above.';},10000);
+  const note=element('p','','Loading the interactive view…');
+  note.setAttribute('role','status');
+  const timer=setTimeout(()=>{
+    region.setAttribute('aria-busy','false');
+    note.textContent='If the interactive view is blank, use the project link below.';
+  },10000);
   frames.set(frame,{token,observer,note,timer});observer.observe(frame);frame.addEventListener('load',notifyFrames);
   region.append(frame,note);
-  card.append(region);
-  region.scrollIntoView({block:"nearest",behavior:motion?"smooth":"instant"});
-  button.textContent='Close preview ×';button.setAttribute('aria-expanded','true');
+  visual.replaceWith(region);
+  card.scrollIntoView({block:'start',behavior:'instant'});
 }
 function renderProjects() {
-  destroyFrames();
+  for(const frame of frames.keys())removeFrame(frame);
   const grid=$('#projects-grid');grid.replaceChildren();
   const shown=projects.filter(p=>{
     const uses=[p.category,...p.tags,...p.uses].map(value=>value.toLowerCase());
@@ -63,10 +85,11 @@ function renderProjects() {
     visual.append(element('span','project-number',`${String(projects.indexOf(p)+1).padStart(2,'0')} / EXPLORE`),element('span','project-format',p.format));
     const content=element('div','project-content');
     const details=element('details','tool-details');
-    details.append(element('summary','','Details'));
+    details.append(element('summary','','Setup, credits & research'));
     const intro=p.intro||p.description.split(/(?<=[.!?])\s/)[0];
     if(intro!==p.description)details.append(element('p','project-summary',p.description));
     content.append(element('p','project-category',p.category+(p.status?` / ${p.status}`:'')),element('h3','',p.title),element('p','project-summary',intro));
+    if(p.embed && p.interactiveHint)content.append(element('p','interactive-hint',p.interactiveHint));
     const tags=element('div','project-tags');for(const t of p.tags)tags.append(element('span','',t));details.append(tags);
     if(p.setup)details.append(element('p','project-setup',p.setup));
     if(p.people.length){
@@ -97,11 +120,29 @@ function renderProjects() {
       }
       details.append(credit);
     }
-    const actions=element('div','project-actions');actions.append(link(p.platform?'Open '+p.title+' ↗':'Open tool ↗',p.project||p.repository));
-    if(!p.platform&&p.repository&&p.repository!==p.project)details.append(link('Source ↗',p.repository,'repo-link'));
+    const actions=element('div','project-actions');
+    const action=p.platform ? 'Open '+p.title : p.project ? 'Open details' : sourceLabel(p.repository);
+    actions.append(link(action+' ↗',p.project||p.repository));
+    if(!p.platform&&p.project&&p.repository&&p.repository!==p.project){
+      details.append(link(sourceLabel(p.repository)+' ↗',p.repository,'repo-link'));
+    }
     if(p.documentation)details.append(link('Documentation ↗',p.documentation,'repo-link'));
     if(p.publication)details.append(link('Publication ↗',p.publication,'repo-link'));
-    if(p.embed){const button=element('button','preview-toggle',p.platform?'Piano demo ▷':'Try demo ▷');button.type='button';button.setAttribute('aria-expanded','false');button.addEventListener('click',()=>togglePreview(p,card,button));actions.prepend(button);}
+    if(p.embed){
+      const button=element('button','preview-toggle','Interactive');
+      button.type='button';
+      button.title='Show interactive view';
+      button.setAttribute('aria-expanded','false');
+      const icon=element('span','preview-icon');
+      icon.setAttribute('aria-hidden','true');
+      button.append(icon);
+      button.addEventListener('click',event=>{
+        togglePreview(p,card,button,visual);
+        // The frame comes before the toggle. Tab from the card enters its controls.
+        if(event.detail===0 && button.getAttribute('aria-expanded')==='true')card.focus({preventScroll:true});
+      });
+      actions.prepend(button);
+    }
     content.append(actions,details);card.append(visual,content);addShareLink(card,actions,'tool');grid.append(card);
   }
   if(!shown.length)message(grid,'More explorations to come.','No projects match this filter yet.');
@@ -117,12 +158,15 @@ async function loadProjects(){
     const failures=[];
     const resolved=await Promise.all(active.map(async entry=>{
       const strings=value=>Array.isArray(value)?value.filter(item=>typeof item==='string'):[];
-      const details={intro:typeof entry.intro==='string'?entry.intro:'',role:entry.role||'Collaborator',research:strings([].concat(entry.research)),collaborator:entry.collaborator,uses:strings(entry.uses),setup:typeof entry.setup==='string'?entry.setup:''};
+      const details={
+        intro:typeof entry.intro==='string'?entry.intro:'',
+        interactiveHint:typeof entry.interactiveHint==='string'?entry.interactiveHint:'',
+        role:entry.role||'Collaborator',research:strings([].concat(entry.research)),collaborator:entry.collaborator,uses:strings(entry.uses),setup:typeof entry.setup==='string'?entry.setup:''};
       const manifest=safeURL(entry.manifest,registryURL);
       if(manifest)try{
         const raw=await fetchJSON(manifest,{timeout:6500,maxBytes:65536});
         const p=normaliseProject(raw,manifest,entry.id);
-        // A recorder can supply a demo while its parent platform owns the workflow.
+        // A recorder can supply an illustration while its parent platform owns the workflow.
         const platform=safeURL(entry.platform?.url,registryURL);
         if(platform){
           details.platform=true;
@@ -163,7 +207,7 @@ function revealLinkedTool(){
   const card=document.getElementById('tool-'+id);
   card.querySelector('.preview-toggle[aria-expanded="false"]')?.click();
   card.focus({preventScroll:true});
-  card.querySelector('h3').scrollIntoView({block:'start',behavior:'instant'});
+  card.scrollIntoView({block:'start',behavior:'instant'});
 }
 function addShareLink(target,host,kind){
   const button=element('button','share-link','Copy '+kind+' link');

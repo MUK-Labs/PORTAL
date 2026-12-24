@@ -247,14 +247,14 @@ with tempfile.TemporaryDirectory() as temp:
         assert page.locator('.project-card h3 img').count()==0
         assert page.locator('.repo-link').count()==0
         page.locator('.switcher a[href="#projects"]').click()
-        page.get_by_role('button',name='Try demo').click()
+        page.get_by_role('button',name='Interactive',exact=True).click()
         expect(page.locator('iframe')).to_have_attribute('sandbox','allow-scripts')
         page.frame_locator('iframe').get_by_role('button',name='New pattern').click()
-        page.get_by_role('button',name='Close preview').click();expect(page.locator('iframe')).to_have_count(0);context.close()
+        page.get_by_role('button',name='Interactive',exact=True).click();expect(page.locator('iframe')).to_have_count(0);context.close()
         # No mocked manifests, thumbnails or HTML in this integration check.
         context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='no-preference')
         page=context.new_page();watch(page)
-        page.add_init_script("if(/\\/(Klavier|Stargaze|sound2midi|VirtualFace|saltaR)\\/portal\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
+        page.add_init_script("if(/\\/((PianoRules|Klavier|Stargaze|sound2midi|VirtualFace|saltaR)\\/portal|local-preview\\/pianorules)\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
         page.goto(url)
         page.locator('.switcher a[href="#projects"]').click()
         expect(page.locator('.project-card[data-source="manifest"]')).to_have_count(COUNT,timeout=15000)
@@ -273,21 +273,54 @@ with tempfile.TemporaryDirectory() as temp:
                 expect(card.locator('img')).to_have_js_property('complete',True,timeout=10000)
                 assert card.locator('img').evaluate('el=>el.naturalWidth>0')
             if not (metadata.get('embed') or metadata.get('portal')):continue
+            expect(card.get_by_role('button',name='Interactive',exact=True)).to_have_attribute('aria-expanded','false')
+            expect(card.locator('.interactive-hint')).to_be_hidden()
+            if not entry.get('platform') and metadata.get('project'):
+                expect(card.locator('.project-actions a.text-link')).to_have_text('Open details ↗')
+                repository=metadata.get('repository')
+                if repository and repository!=metadata['project']:
+                    source=card.locator('.tool-details a.repo-link').first
+                    expect(source).to_have_attribute('href',urljoin(entry['manifest'],repository))
+                    if repository.startswith('https://github.com/') and repository.strip('/').count('/')==4:
+                        expect(source).to_have_text('Repository ↗')
             page.goto(url+'#tool-'+name)
             expect(card).to_be_focused()
             expect(card.locator('.share-link')).to_have_text('Copy tool link')
             expect(card.locator('.preview-toggle')).to_have_attribute('aria-expanded','true')
             frame=card.frame_locator('iframe')
             try:
-                expect(card.locator('.embed-region p')).to_contain_text('Interactive sketch supplied',timeout=15000)
+                expect(card.locator('.embed-region [role=status]')).to_be_hidden(timeout=15000)
+                expect(card.locator('.embed-region')).to_have_attribute('aria-busy','false')
+                expect(card.locator('.project-visual, .project-number, .project-format')).to_have_count(0)
+                expect(card.locator('.embed-region:first-child iframe')).to_be_visible()
+                if entry.get('interactiveHint'):
+                    expect(card.locator('.project-content > .project-summary')).to_be_hidden()
+                    expect(card.locator('.interactive-hint')).to_be_visible()
+                    expect(card.locator('.interactive-hint')).to_have_text(entry['interactiveHint'])
                 expect(card.locator('iframe')).to_have_attribute('sandbox','allow-scripts')
                 card.locator('iframe').scroll_into_view_if_needed()
                 expect(card.locator('iframe')).to_be_in_viewport()
                 page.wait_for_timeout(250)
                 if name=='pianorules':
-                    frame.get_by_role('button',name='Dm7',exact=True).click()
-                    expect(frame.locator('#chord-label')).to_have_text('D · F · A · C')
-                    frame.locator('#mode').click()
+                    expect(card.locator('.project-actions a.text-link')).to_have_attribute('href',urljoin(entry['manifest'],metadata['project']))
+                    assert frame.locator('body').evaluate('()=>window.__previewHardwareRequests')==0
+                    expect(frame.locator('#answer .note')).to_have_count(7)
+                    frame.get_by_role('button',name='Play C4',exact=True).click()
+                    page.keyboard.press('d',delay=80)
+                    expect(frame.locator('#input .note')).to_have_count(2)
+                    expect(frame.locator('#answer .note')).to_have_count(0)
+                    expect(frame.locator('#roll')).to_have_attribute('aria-label','Performer plays C4 E4. Disklavier answers E5 C5')
+                    frame.locator('#interval').select_option('7')
+                    expect(frame.locator('#roll')).to_have_attribute('aria-label','Performer plays C4 E4. Disklavier answers B4 G4')
+                    frame.locator('#order').select_option('forward')
+                    expect(frame.locator('#roll')).to_have_attribute('aria-label','Performer plays C4 E4. Disklavier answers G4 B4')
+                    frame.locator('#example').press('Enter')
+                    expect(frame.locator('#input .note')).to_have_count(7)
+                    page.set_viewport_size({'width':390,'height':844})
+                    expect(frame.locator('main')).to_be_visible()
+                    page.wait_for_timeout(150)
+                    assert frame.locator('body').evaluate('()=>document.documentElement.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight')
+                    page.set_viewport_size({'width':1440,'height':1000})
                 elif name=='lightkeys':
                     frame.get_by_role('button',name='Am',exact=True).click()
                     expect(frame.locator('p[role=status]')).to_contain_text('green')
@@ -305,11 +338,18 @@ with tempfile.TemporaryDirectory() as temp:
                         control=frame.locator(f'[data-layer="{index}"]')
                         control.click();expect(control).to_have_attribute('aria-pressed','true')
                         expect(frame.locator('[data-layer-title]')).to_contain_text(label)
-                    frame.get_by_role('button',name='Send a pulse',exact=True).click()
-                    frame.get_by_role('button',name='Pause motion',exact=True).click()
-                    expect(frame.locator('[data-motion]')).to_have_attribute('aria-pressed','false')
-                    frame.get_by_role('button',name='Enable motion',exact=True).click()
-                    assert card.locator('.project-actions a.text-link').get_attribute('href')=='https://adrianartacho.github.io/TesserAkt/site/'
+                    page.get_by_role('button',name='Pause generative graphics',exact=True).click()
+                    card.locator('iframe').scroll_into_view_if_needed()
+                    page.wait_for_timeout(150)
+                    canvas=frame.locator('canvas')
+                    paused=canvas.evaluate('el=>el.toDataURL()')
+                    page.wait_for_timeout(150)
+                    assert paused==canvas.evaluate('el=>el.toDataURL()'), 'Tesserakt did not pause'
+                    frame.locator('[data-layer="2"]').press('Enter')
+                    assert paused!=canvas.evaluate('el=>el.toDataURL()'), 'Layer selection should work when paused'
+                    page.get_by_role('button',name='Enable generative graphics',exact=True).click()
+                    card.locator('iframe').scroll_into_view_if_needed()
+                    assert card.locator('.project-actions a.text-link').get_attribute('href')==urljoin(entry['manifest'],'../site/')
                 elif name=='klavier':
                     assert card.locator('.project-actions a.text-link').get_attribute('href')==urljoin(entry['manifest'],'../')
                     assert frame.locator('body').evaluate('()=>window.__previewHardwareRequests')==0
@@ -399,7 +439,17 @@ with tempfile.TemporaryDirectory() as temp:
                 page.screenshot(path=str(OUTPUT/f'{name}-failure.png'),full_page=True)
                 raise
             page.screenshot(path=str(OUTPUT/f'{name}-live-preview.png'),full_page=True)
-            card.get_by_role('button',name='Close preview').click()
+            card.get_by_role('button',name='Interactive',exact=True).click()
+            expect(card.locator('iframe')).to_have_count(0)
+            expect(card.locator('.interactive-hint')).to_be_hidden()
+            if entry.get('intro'):
+                expect(card.locator('.project-content > .project-summary')).to_be_visible()
+                expect(card.locator('.project-content > .project-summary')).to_have_text(entry['intro'])
+            expect(card.locator('.project-number')).to_have_text(f'{position:02d} / EXPLORE')
+            if metadata.get('preview'):
+                expect(card.locator('.project-visual img')).to_be_visible()
+                expect(card.locator('.project-visual img')).to_have_attribute('src',urljoin(entry['manifest'],metadata['preview']))
+            expect(card.locator('.preview-toggle')).to_have_attribute('aria-expanded','false')
         page.locator('.site-header').scroll_into_view_if_needed();page.wait_for_timeout(100)
         page.screenshot(path=str(OUTPUT/'desktop.png'),full_page=True)
         page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(150)

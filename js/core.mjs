@@ -12,6 +12,14 @@ export function safeURL(value, base) {
   } catch { return null; }
 }
 
+// A source link may lead to a single file or a project page instead of a repository.
+export function sourceLabel(href) {
+  const {hostname,pathname}=new URL(href);
+  const forge=['github.com','gitlab.com','codeberg.org','bitbucket.org'].includes(hostname);
+  return (forge && /^\/[^/]+\/[^/]+\/?$/.test(pathname)) || pathname.endsWith('.git')
+    ? 'Repository' : 'Source';
+}
+
 export async function fetchText(url, { timeout = 6000, maxBytes = 1048576 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);

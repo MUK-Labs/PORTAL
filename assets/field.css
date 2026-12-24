@@ -72,7 +72,16 @@ summary::-webkit-details-marker{display:none}
 .share-row{display:flex;align-items:center;gap:12px;margin:12px 0 0;font-size:.8rem}
 .area>.share-row{margin:-18px 0 18px 6%}
 .project-actions .share-row{margin:0}
-.project-card h3{scroll-margin-top:5rem}
+.project-card{scroll-margin-top:62px}
+@media(max-width:800px){.project-card{scroll-margin-top:40px}}
+.embed-region{border-top:0;border-bottom:1px solid var(--line)}
+.interactive-hint{display:none;max-width:65ch;font-size:.88rem;line-height:1.55;color:#d4dad3}
+.embed-region + .project-content > .project-summary:has(+ .interactive-hint){display:none}
+.embed-region + .project-content .interactive-hint{display:block}
+.preview-icon:after{content:' ▷'}
+.preview-toggle[aria-expanded=true]{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1px currentColor}
+.preview-toggle[aria-expanded=true] .preview-icon:after{content:' ×'}
+.preview-toggle[aria-expanded=true]:hover{color:var(--ink)}
 .share-link{padding:7px 0;color:var(--muted);background:none;border:none;font:inherit}
 .share-link:before{content:'↗';margin-right:6px;color:var(--green)}
 .share-link:hover,.share-status{color:var(--green)}
