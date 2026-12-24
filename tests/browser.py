@@ -254,7 +254,7 @@ with tempfile.TemporaryDirectory() as temp:
         # No mocked manifests, thumbnails or HTML in this integration check.
         context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='no-preference')
         page=context.new_page();watch(page)
-        page.add_init_script("if(/\\/((PianoRules|Klavier|Stargaze|sound2midi|VirtualFace|saltaR)\\/portal|local-preview\\/pianorules)\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
+        page.add_init_script("if(/\\/((PianoRules|Klavier|Stargaze|sound2midi|VirtualFace|saltaR)\\/portal|local-preview\\/(pianorules|klavier))\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
         page.goto(url)
         page.locator('.switcher a[href="#projects"]').click()
         expect(page.locator('.project-card[data-source="manifest"]')).to_have_count(COUNT,timeout=15000)
@@ -351,19 +351,22 @@ with tempfile.TemporaryDirectory() as temp:
                     card.locator('iframe').scroll_into_view_if_needed()
                     assert card.locator('.project-actions a.text-link').get_attribute('href')==urljoin(entry['manifest'],'../site/')
                 elif name=='klavier':
-                    assert card.locator('.project-actions a.text-link').get_attribute('href')==urljoin(entry['manifest'],'../')
+                    assert card.locator('.project-actions a.text-link').get_attribute('href')==urljoin(entry['manifest'],metadata['project'])
                     assert frame.locator('body').evaluate('()=>window.__previewHardwareRequests')==0
-                    frame.locator('#arc').fill('25');expect(frame.locator('#arc-value')).to_have_text('25%')
-                    frame.locator('#sway').fill('80');expect(frame.locator('#sway-value')).to_have_text('80%')
-                    for label,arc,sway in [('Even','0%','0%'),('Linger','90%','95%'),('Arch','70%','55%')]:
-                        frame.get_by_role('button',name=label,exact=True).click()
-                        expect(frame.locator('#arc-value')).to_have_text(arc)
-                        expect(frame.locator('#sway-value')).to_have_text(sway)
-                    frame.locator('#arc').focus();page.keyboard.press('ArrowRight');expect(frame.locator('#arc-value')).to_have_text('71%')
-                    frame.get_by_role('button',name='Pause motion',exact=True).click()
-                    expect(frame.locator('body')).to_have_attribute('data-running','false')
-                    frame.get_by_role('button',name='Enable motion',exact=True).click()
-                    expect(frame.locator('#motion')).to_have_attribute('aria-pressed','true')
+                    expect(frame.locator('#notes button')).to_have_count(10)
+                    frame.get_by_role('button',name='Note 5, G4',exact=True).press('ArrowRight')
+                    expect(frame.locator('#position')).to_have_text('Note 6 · C5')
+                    expect(frame.locator('.reading .first')).to_have_text(['92','+24 ms','278 ms'])
+                    expect(frame.locator('.reading .other')).to_have_text(['76','-23 ms','217 ms'])
+                    frame.get_by_role('button',name='Vary take A',exact=True).click()
+                    expect(frame.locator('#partner')).to_have_text('Variation')
+                    frame.locator('#timing').fill('0')
+                    expect(frame.locator('.reading .other')).to_have_text(['109','0 ms','302 ms'])
+                    for measure in ['velocity','duration','timing']:
+                        frame.locator('#'+measure).fill('1')
+                    expect(frame.locator('.reading .other')).to_have_text(['92','+24 ms','278 ms'])
+                    frame.get_by_role('button',name='Compare takes',exact=True).click()
+                    expect(frame.locator('.reading .other')).to_have_text(['76','-23 ms','217 ms'])
                     assert frame.locator('body').evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
                     assert frame.locator('body').evaluate('()=>document.body.scrollHeight<=innerHeight')
                 elif name=='stargaze':

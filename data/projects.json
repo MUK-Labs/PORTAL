@@ -42,8 +42,8 @@
       ],
       "collaborator": "sticken",
       "role": "Piano class",
-      "intro": "Analyse how pianists shape a phrase by comparing timing, dynamics and articulation across MIDI recordings of the same passage.",
-      "interactiveHint": "Expressive Performance Lab visualises a pianist’s timing, dynamics and articulation from MIDI data. Comparing two interpretations of the same passage can reveal how a crescendo and a slight slowing of tempo interact to shape a phrase."
+      "intro": "Record piano performances, compare interpretations and generate synthetic variations of a passage to investigate expressive phrasing.",
+      "interactiveHint": "Expressive Performance Lab aligns MIDI recordings with a score to reveal differences in timing, dynamics and articulation from note to note. By listening to synthetic variations of the same passage, pianists can investigate how a change in timing alone shifts the perceived climax of a phrase."
     },
     {
       "id": "stargaze",
