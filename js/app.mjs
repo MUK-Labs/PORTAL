@@ -5,50 +5,106 @@ const base = new URL('../', import.meta.url);
 const registryURL = new URL('data/projects.json', base);
 let projects = [];
 let selectedUse='all';
-const frames = new Map();
+let activePreview = null;
 let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { const p=localStorage.getItem('prl:motion'); if(p!==null)motion=p==='on'; } catch {}
 const element = (tag, className, content) => { const node=document.createElement(tag); if(className)node.className=className;if(content!=null)node.textContent=content;return node; };
 function link(label, href, className='text-link') { const a=element('a',className,label);a.href=href;return a; }
 function message(host, title, copy) { host.replaceChildren();const p=element('p','empty-state');if(title)p.append(element('strong','',title));p.append(document.createTextNode(copy));host.append(p);return p; }
-function notifyFrames() {
-  for (const [frame, record] of frames) {
-    const rect=frame.getBoundingClientRect();
-    const visible=rect.bottom>0 && rect.top<innerHeight && rect.right>0 && rect.left<innerWidth;
-    frame.contentWindow?.postMessage({type:'prl:visibility',token:record.token,active:visible&&!document.hidden&&motion},'*');
-  }
-}
-window.addEventListener('prl:motion', e=>{motion=e.detail.running;notifyFrames();});
-document.addEventListener('visibilitychange',notifyFrames);
-window.addEventListener('message',e=>{
-  for(const [frame,record] of frames){
-    if(e.source!==frame.contentWindow||e.data?.token!==record.token)continue;
-    if(e.data.type==='prl:ready'){
-      clearTimeout(record.timer);
-      record.note.hidden=true;
-      record.note.textContent='';
-      frame.parentElement.setAttribute('aria-busy','false');
+function setupFullscreen() {
+  const root=document.documentElement;
+  const enter=root.requestFullscreen || root.webkitRequestFullscreen;
+  const exit=document.exitFullscreen || document.webkitExitFullscreen;
+  if(!enter || !exit || !(document.fullscreenEnabled ?? document.webkitFullscreenEnabled))return;
+  const headerButton=$('.site-header .fullscreen-toggle');
+  const stickyButton=headerButton.cloneNode(true);
+  $('.switcher').append(stickyButton);
+  const status=$('#fullscreen-status');
+  const active=()=>Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  let timeout;
+  function sync(){
+    const on=active();
+    status.textContent='';
+    for(const button of [headerButton,stickyButton]){
+      button.hidden=false;
+      button.classList.toggle('is-fullscreen',on);
+      button.title=on?'Exit fullscreen':'Enter fullscreen';
+      button.setAttribute('aria-label',button.title);
+      button.querySelector('span').textContent=on?'Exit fullscreen':'Fullscreen';
     }
-    if(e.data.type==='prl:resize'&&Number.isFinite(e.data.height))frame.style.height=`${Math.max(180,Math.min(520,e.data.height))}px`;
   }
-});
-function removeFrame(frame) {
-  const record=frames.get(frame);
-  record.observer.disconnect();
-  clearTimeout(record.timer);
-  frames.delete(frame);
-  frame.remove();
+  function failed(){
+    clearTimeout(timeout);
+    status.textContent='Fullscreen is unavailable in this browser window.';
+    timeout=setTimeout(()=>{status.textContent='';},4500);
+  }
+  async function toggle(){
+    try {
+      if(active())await exit.call(document);
+      else await enter.call(root);
+    } catch { failed(); }
+  }
+  for(const button of [headerButton,stickyButton])button.addEventListener('click',toggle);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !event.defaultPrevented && active())toggle();
+  });
+  for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,sync);
+  for(const event of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(event,failed);
+  sync();
 }
+setupFullscreen();
+function notifyPreview() {
+  if(!activePreview)return;
+  const {frame,token}=activePreview;
+  const rect=frame.getBoundingClientRect();
+  const visible=rect.bottom>0 && rect.top<innerHeight && rect.right>0 && rect.left<innerWidth;
+  frame.contentWindow?.postMessage({type:'prl:visibility',token,active:visible&&!document.hidden&&motion},'*');
+}
+window.addEventListener('prl:motion', e=>{motion=e.detail.running;notifyPreview();});
+document.addEventListener('visibilitychange',notifyPreview);
+window.addEventListener('message',e=>{
+  if(!activePreview)return;
+  const {frame,token,timer,note,region}=activePreview;
+  if(e.source!==frame.contentWindow||e.data?.token!==token)return;
+  if(e.data.type==='prl:ready'){
+    clearTimeout(timer);
+    note.hidden=true;
+    note.textContent='';
+    region.setAttribute('aria-busy','false');
+  }
+  if(e.data.type==='prl:resize'&&Number.isFinite(e.data.height))frame.style.height=`${Math.max(180,Math.min(520,e.data.height))}px`;
+});
+function closePreview() {
+  if(!activePreview)return;
+  const {region,visual,button,observer,timer}=activePreview;
+  activePreview=null;
+  observer.disconnect();
+  clearTimeout(timer);
+  region.replaceWith(visual);
+  button.setAttribute('aria-expanded','false');
+  button.title='Show interactive view';
+}
+document.addEventListener('click',event=>{
+  if(!activePreview || event.target.closest('.fullscreen-toggle'))return;
+  // A thumbnail can already be detached by the time its click reaches the document.
+  const {region,visual,button}=activePreview;
+  const path=event.composedPath();
+  if(path.includes(region) || path.includes(visual) || path.includes(button))return;
+  closePreview();
+  if(location.hash.startsWith('#tool-'))history.replaceState(null,'','#projects');
+});
 function togglePreview(project, card, button, visual) {
-  const existing=card.querySelector('.embed-region');
-  button.setAttribute('aria-expanded',String(!existing));
-  button.title=existing?'Show interactive view':'Return to the static image';
-  if(existing){
-    removeFrame(existing.querySelector('iframe'));
-    existing.replaceWith(visual);
+  const closing=activePreview?.button===button;
+  closePreview();
+  if(location.hash.startsWith('#tool-') && (closing || location.hash!=='#'+card.id)){
+    history.replaceState(null,'',closing?'#projects':'#'+card.id);
+  }
+  if(closing){
     card.scrollIntoView({block:'nearest',behavior:'instant'});
     return;
   }
+  button.setAttribute('aria-expanded','true');
+  button.title='Return to the static image';
   const region=element('div','embed-region'), frame=document.createElement('iframe');
   region.setAttribute('aria-busy','true');
   const token=crypto.randomUUID(), url=new URL(project.embed);
@@ -58,20 +114,22 @@ function togglePreview(project, card, button, visual) {
   frame.setAttribute('sandbox','allow-scripts');
   frame.setAttribute('allow',"camera 'none'; microphone 'none'; geolocation 'none'; midi 'none'; autoplay 'none'");
   frame.referrerPolicy='no-referrer';frame.loading='lazy';frame.src=url.href;
-  const observer=new IntersectionObserver(notifyFrames);
+  const observer=new IntersectionObserver(notifyPreview);
   const note=element('p','','Loading the interactive view…');
   note.setAttribute('role','status');
   const timer=setTimeout(()=>{
     region.setAttribute('aria-busy','false');
     note.textContent='If the interactive view is blank, use the project link below.';
   },10000);
-  frames.set(frame,{token,observer,note,timer});observer.observe(frame);frame.addEventListener('load',notifyFrames);
+  activePreview={frame,region,visual,button,token,observer,note,timer};
+  observer.observe(frame);
+  frame.addEventListener('load',notifyPreview);
   region.append(frame,note);
   visual.replaceWith(region);
   card.scrollIntoView({block:'start',behavior:'instant'});
 }
 function renderProjects() {
-  for(const frame of frames.keys())removeFrame(frame);
+  closePreview();
   const grid=$('#projects-grid');grid.replaceChildren();
   const shown=projects.filter(p=>{
     const uses=[p.category,...p.tags,...p.uses].map(value=>value.toLowerCase());
@@ -80,7 +138,8 @@ function renderProjects() {
   $('#project-count').textContent=`${String(shown.length).padStart(2,'0')} result${shown.length===1?'':'s'}`;
   for(const p of shown){
     const card=element('article','project-card');card.id=`tool-${p.id}`;card.tabIndex=-1;card.dataset.project=p.id;card.dataset.source=p.source||'manifest';
-    const visual=element('div','project-visual');
+    const clickable=Boolean(p.embed && p.preview);
+    const visual=element(clickable?'button':'div','project-visual');
     if(p.preview){const img=document.createElement('img');img.src=p.preview;img.alt=p.previewAlt;img.width=600;img.height=380;img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});visual.append(img);}
     visual.append(element('span','project-number',`${String(projects.indexOf(p)+1).padStart(2,'0')} / EXPLORE`),element('span','project-format',p.format));
     const content=element('div','project-content');
@@ -136,11 +195,18 @@ function renderProjects() {
       const icon=element('span','preview-icon');
       icon.setAttribute('aria-hidden','true');
       button.append(icon);
-      button.addEventListener('click',event=>{
+      function activate(event){
         togglePreview(p,card,button,visual);
         // The frame comes before the toggle. Tab from the card enters its controls.
-        if(event.detail===0 && button.getAttribute('aria-expanded')==='true')card.focus({preventScroll:true});
-      });
+        if((event.detail===0 || event.currentTarget===visual) && button.getAttribute('aria-expanded')==='true')card.focus({preventScroll:true});
+      }
+      button.addEventListener('click',activate);
+      if(clickable){
+        visual.type='button';
+        visual.setAttribute('aria-label','Open interactive view of '+p.title);
+        if(p.previewAlt)visual.setAttribute('aria-description',p.previewAlt);
+        visual.addEventListener('click',activate);
+      }
       actions.prepend(button);
     }
     content.append(actions,details);card.append(visual,content);addShareLink(card,actions,'tool');grid.append(card);

@@ -2,6 +2,10 @@
 
 A responsive, dependency-free portal around the Bösendorfer Performance Lab. Dark editorial typography, a full-bleed interactive RGB ribbon field and the supplied event artwork. No framework, external fonts, analytics or runtime API keys.
 
+## Present the collection
+
+Select **Fullscreen** in the header or use the fullscreen icon beside the collection tabs to present the whole site. The current illustration keeps its settings. Use the same control or press Escape to exit. The controls appear when the browser supports fullscreen for the page.
+
 ## Play the light field
 
 The graphic occupies the full width of the opening section rather than a small panel. Move the pointer to bend and rotate the ribbons; click/tap or use **Send a pulse** to disturb them; **Remix** changes their configuration. The button controls also work by keyboard. Touch scrolling remains available.
@@ -27,7 +31,7 @@ A project may also include a `portal/README.md` for maintenance notes. The centr
 
 - [PianoRules](https://github.com/MUK-Labs/PianoRules/tree/main/portal) pairs a performer’s phrase with the Disklavier’s reply. Play the on-screen piano and vary the rule that determines when and how the instrument answers.
 - [Tesserakt 2.0 presentation layer](https://github.com/AdrianArtacho/TesserAkt/tree/main/portal): explore operators, bridges, morphisms and agents through a silent tesseract projection. Its full presentation lives in `site/`.
-- [Expressive Performance Lab](https://github.com/MUK-Labs/Klavier/tree/main/portal) compares two simulated takes note by note. Vary timing, velocity and key duration independently to explore how each contributes to a phrase. The full application supports MIDI recording and listening tests.
+- [Expressive Performance Lab](https://github.com/MUK-Labs/Klavier/tree/main/portal) lets visitors vary a simulated MIDI take. The dropdown selects timing, MIDI velocity or key duration. Each parameter retains its own gain. The full application supports recording, comparison and listening tests.
 - [Stargaze presentation layer](https://github.com/MUK-research/Stargaze/tree/main/portal): a silent, abstract sky-and-gaze sketch introducing a gaze-controlled performance for a self-playing piano. The preview does not use a camera or MIDI; the full application handles those permissions separately.
 - [Tutor presentation layer](https://github.com/MUK-research/Tutor/tree/main/portal): move dynamics, onset timing and duration sliders to explore the feedback cube. The project credits include Jura Margulis's original idea.
 - [sound2midi](https://github.com/MUK-Labs/sound2midi/tree/main/portal) shows how sensitivity affects the notes detected in a simulated phrase.
@@ -35,7 +39,9 @@ A project may also include a `portal/README.md` for maintenance notes. The centr
 - [VirtualFace](https://github.com/MUK-Labs/VirtualFace/tree/main/portal) lets visitors compare pitches from the Stamm manual with equal temperament. It appears under both Performance and Learning.
 - [SALTA](https://salta.mdw.ac.at/) is the mdw platform for multimodal capture, analysis and documentation. The [recorder repository](https://github.com/MUK-Labs/saltaR/tree/main/portal) supplies only the piano illustration and card assets. The registry’s `platform` object provides the application URL, project description and mdw profile.
 
-The interactive illustrations show how a tool works without running its full engine. Choosing **Interactive** or following a direct tool link replaces the static image with an opaque-origin `sandbox="allow-scripts"` iframe. No hardware permission, same-origin access, automatic audio, top navigation or popups are granted. Select **Interactive** again to restore the image. **Open details** leads to the project’s own site. The separate **Setup, credits & research** section includes repository and documentation links where available. The parent validates resize/ready messages against the iframe window and random token, and reports previews that do not signal readiness.
+Select a thumbnail, choose **Interactive** or follow a direct tool link to open an illustration in place. Opening another tool restores the previous thumbnail. Select **Interactive** again or click outside the illustration to close it. The fullscreen control keeps the illustration open. **Open details** leads to the project’s own site. The separate **Setup, credits & research** section includes repository and documentation links where available.
+
+Illustrations use an opaque-origin `sandbox="allow-scripts"` iframe. No hardware permission, same-origin access, automatic audio, top navigation or popups are granted. The parent validates resize/ready messages against the iframe window and random token, and reports previews that do not signal readiness.
 
 **440 Hz is not listed. Its repository is untouched.** Old local illustration assets may remain unused; they are not the source of the connected project cards.
 

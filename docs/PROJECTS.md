@@ -62,7 +62,9 @@ The manifest server must permit public cross-origin reads, for example `Access-C
 
 ## 4. Interactive previews
 
-Selecting **Interactive** or following a direct tool link replaces the thumbnail with the interactive view. Selecting **Interactive** again restores the thumbnail. The optional registry field `interactiveHint` replaces the card summary while the interactive view is open. Briefly describe what the tool does and illustrate its artistic, pedagogical or research potential with a concrete example. Keep control instructions in the embedded view. Keep the view compact, responsive and silent. **Open details** links to the project’s own site.
+Selecting a thumbnail, choosing **Interactive** or following a direct tool link replaces the thumbnail with the interactive view. Only one illustration is open at a time. Opening another, selecting **Interactive** again or clicking outside restores the thumbnail. Entering or leaving fullscreen preserves the open illustration.
+
+The optional registry field `interactiveHint` replaces the card summary while the interactive view is open. Briefly describe what the tool does and illustrate its artistic, pedagogical or research potential with a concrete example. Keep control instructions in the embedded view. Keep the view compact, responsive and silent. **Open details** links to the project’s own site.
 
 The iframe has `sandbox="allow-scripts"` only. It has an opaque origin even when the project and portal share a `muk-labs.github.io` host. Do not add `allow-same-origin`. Camera, microphone, MIDI, geolocation and autoplay are denied; popups, forms and top navigation are not enabled. Prefer inline CSS/classic JavaScript; module imports, storage and fetches that assume a normal origin may fail. The main portal's opt-in microphone is separate and never delegated to these frames.
 
@@ -89,7 +91,7 @@ Display order follows the registry.
 
 1. **PianoRules** owns its metadata, SVG and silent phrase memory illustration in [PianoRules/portal](https://github.com/MUK-Labs/PianoRules/tree/main/portal). A virtual keyboard simulates MIDI input. The piano roll compares the performer’s phrase with the Disklavier’s response as the rule changes.
 2. **Tesserakt 2.0** owns its metadata, thumbnail and interactive tesseract sketch in [TesserAkt/portal](https://github.com/AdrianArtacho/TesserAkt/tree/main/portal). Its Pages artifact publishes `portal/` and the full presentation at `site/`.
-3. **Expressive Performance Lab** owns its metadata, thumbnail and interactive comparison in [Klavier/portal](https://github.com/MUK-Labs/Klavier/tree/main/portal). Visitors can inspect corresponding notes in two simulated takes and generate a variation of the first. Its `learning` category and `Performance` tag place it in both filters.
+3. **Expressive Performance Lab** owns its metadata, thumbnail and interactive variation in [Klavier/portal](https://github.com/MUK-Labs/Klavier/tree/main/portal). The illustration opens with **Timing** selected. Visitors can also adjust MIDI velocity and key duration and inspect individual notes. Its `learning` category and `Performance` tag place it in both filters.
 4. **Stargaze** owns its metadata, celestial/gaze SVG and silent path sketch in [Stargaze/portal](https://github.com/MUK-research/Stargaze/tree/main/portal). It is a `performance` prototype. The embedded sketch uses neither a camera nor MIDI; the full gaze-controlled instrument opens separately.
 5. **Tutor** owns its metadata, SVG and interactive axis sketch in [Tutor/portal](https://github.com/MUK-research/Tutor/tree/main/portal). Its Pages workflow explicitly copies this folder into the public artifact.
 6. [**sound2midi**](https://github.com/MUK-Labs/sound2midi/tree/main/portal) illustrates pitch detection with a silent piano roll and a sensitivity slider.
