@@ -62,9 +62,7 @@
     {
       "id": "tutor",
       "manifest": "https://muk-labs.github.io/Tutor/portal/metadata.json",
-      "uses": [
-        "analysis"
-      ],
+      "uses": [],
       "setup": "Browser · MIDI keyboard for practice",
       "research": [
         "monitored-practice"
@@ -90,9 +88,7 @@
     {
       "id": "lightkeys",
       "manifest": "https://muk-labs.github.io/LightKeys/portal/metadata.json",
-      "uses": [
-        "composition"
-      ],
+      "uses": [],
       "setup": "Browser preview · Optional MIDI input · ENTTEC DMX USB Pro for stage lights",
       "research": [
         "midi-to-light",
