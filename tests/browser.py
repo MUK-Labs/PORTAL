@@ -28,7 +28,7 @@ def fixture(entry,url):
     name=NAMES.get(entry['id'],entry['id'])
     return {'version':1,'title':name,'description':'Test fixture only.',
         'category':'learning' if entry['id'] in ('tutor','klavier') else 'performance',
-        'tags':{'klavier':['Performance'],'virtualface':['Learning']}.get(entry['id'],[]),
+        'tags':['Performance'] if entry['id']=='klavier' else [],
         'project':'../','preview':url+'templates/portal/preview.svg',
         'embed':url+'templates/portal/','people':['Fixture author']}
 
@@ -203,7 +203,7 @@ with tempfile.TemporaryDirectory() as temp:
             assert page.evaluate('window.copied')==url+'#tool-pianorules'
             piano.locator('summary').click()
         expect(page.locator('[aria-label="Filter by type"]')).to_have_count(0)
-        page.locator('[data-filter="dance"]').click()
+        page.get_by_role('button',name='Movement',exact=True).click()
         def open_details(name):
             page.locator('.switcher a[href="#projects"]').click()
             details=page.locator(f'#tool-{name} details')
@@ -260,7 +260,7 @@ with tempfile.TemporaryDirectory() as temp:
             expect(page.locator('#tool-virtualface')).to_be_focused()
         if 'salta' in IDS:
             page.locator('.switcher a[href="#projects"]').click()
-            page.locator('[data-filter="dance"]').click()
+            page.get_by_role('button',name='Movement',exact=True).click()
             expect(page.locator('#tool-salta a',has_text='Open SALTA')).to_have_attribute('href','https://salta.mdw.ac.at/')
             open_details('salta')
             page.locator('#tool-salta a[href="#formal-functions"]').click()
@@ -342,6 +342,12 @@ with tempfile.TemporaryDirectory() as temp:
         expect(page.locator('#project-count')).to_have_text(f'{COUNT:02d} results')
         expect(page.locator('#project-notice')).to_be_hidden()
         assert page.locator('.project-card').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)')==IDS
+        for label,members in [('Learning',('klavier','tutor')),('Movement',('virtualface','salta'))]:
+            page.get_by_role('button',name=label,exact=True).click()
+            expected=[name for name in IDS if name in members]
+            expect(page.locator('#project-count')).to_have_text(f'{len(expected):02d} results')
+            assert page.locator('.project-card').evaluate_all('(cards)=>cards.map(c=>c.dataset.project)')==expected
+        page.get_by_role('button',name='All uses',exact=True).click()
         for position,entry in enumerate(ENTRIES,1):
             name=entry['id'];metadata=public[name]
             card=page.locator(f'[data-project="{name}"]')
