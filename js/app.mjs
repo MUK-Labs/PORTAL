@@ -99,10 +99,15 @@ window.addEventListener('message',e=>{
   const {layoutLink,projectURL}=activePreview;
   if(layoutLink && e.data.type==='prl:controller'){
     const snapshot=e.data.snapshot;
+    if(snapshot===null){
+      layoutLink.remove();
+      return;
+    }
     if(typeof snapshot!=='string'||!/^[A-Za-z0-9_-]{1,4096}$/.test(snapshot))return;
     const target=new URL(projectURL);
     target.hash='controller='+snapshot;
     layoutLink.href=target.href;
+    layoutLink.textContent=e.data.projected===true?'Play in 2D ↗':'Play this layout ↗';
     if(!layoutLink.isConnected)activePreview.button.parentElement.append(layoutLink);
   }
 });

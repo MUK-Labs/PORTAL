@@ -115,7 +115,7 @@
         "interface-design"
       ],
       "intro": "Design playing surfaces beyond the piano keyboard and investigate how the spatial organisation of pitch shapes musical thought and gesture.",
-      "interactiveHint": "VirtualFace lets musicians design a keyboard’s geometry and tuning independently. Placing C and G side by side turns a melodic leap into a small gesture. Drawing on Thor Magnusson’s concept of the instrument as an epistemic tool, we investigate how performers discover musical relationships through touch."
+      "interactiveHint": "VirtualFace lets musicians design a keyboard’s geometry and tuning independently. In this imagined VR instrument, a hand moving between three suspended keyboards traces a continuum of tunings. A second design, inspired by Leon Gruenbaum’s Samchillian, lets a pianist shape a melody by choosing the interval to the next note."
     },
     {
       "id": "salta",
@@ -132,10 +132,10 @@
       "platform": {
         "url": "https://salta.mdw.ac.at/",
         "profile": "https://www.mdw.ac.at/stdw/doktorand-innen/adrian-artacho/",
-        "description": "Record a dance rehearsal with a smartphone. Compare movement, sound and musical cues on a shared timeline, annotate transitions and organise recordings for future research in the mdw database."
+        "description": "Document a performance, annotate transitions on a shared timeline and organise recordings for further study in the mdw database."
       },
-      "intro": "Analyse how musical and choreographic phrases align or diverge by annotating synchronised video, audio, movement data and MIDI.",
-      "interactiveHint": "An accented chord can mark the beginning of a musical phrase while a dancer sustains a single gesture across it. SALTA aligns independent annotations with video, audio, MIDI and movement data, allowing performers to examine where their readings of a shared passage coincide or diverge."
+      "intro": "Investigate how pianists shape a phrase by annotating synchronised video, audio, MIDI and movement data.",
+      "interactiveHint": "A pianist may begin a new phrase with the gesture that releases the preceding chord. SALTA aligns video, audio, MIDI and movement data so that performers can compare the timing of a gesture with the sound it prepares."
     }
   ]
 }
