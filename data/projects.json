@@ -135,7 +135,7 @@
         "description": "Record a dance rehearsal with a smartphone. Compare movement, sound and musical cues on a shared timeline, annotate transitions and organise recordings for future research in the mdw database."
       },
       "intro": "Analyse how musical and choreographic phrases align or diverge by annotating synchronised video, audio, movement data and MIDI.",
-      "interactiveHint": "SALTA aligns video, audio, movement data and MIDI on a shared timeline. By comparing independent annotations, dancers and musicians can investigate whether a shift of weight and a musical accent mark the same phrase boundary."
+      "interactiveHint": "An accented chord can mark the beginning of a musical phrase while a dancer sustains a single gesture across it. SALTA aligns independent annotations with video, audio, MIDI and movement data, allowing performers to examine where their readings of a shared passage coincide or diverge."
     }
   ]
 }
