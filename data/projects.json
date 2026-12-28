@@ -3,6 +3,7 @@
   "projects": [
     {
       "id": "pianorules",
+      "youtubeDemo": "cHlK6HZudWA",
       "manifest": "https://muk-labs.github.io/PianoRules/portal/metadata.json",
       "uses": [
         "composition",
@@ -56,8 +57,8 @@
       ],
       "collaborator": "kerschbaum",
       "role": "Scientific advisor",
-      "intro": "Explore gaze as a musical gesture by mapping eye movements across a star chart to melody and harmony on a self-playing piano.",
-      "interactiveHint": "Stargaze translates eye movements across a star map into melodies and harmonies for a self-playing piano. The path of the performer’s gaze and the time spent on each star become musical parameters, making the act of looking audible."
+      "intro": "Explore how a performer’s gaze and the spatial relationships between stars can shape musical gestures on a self-playing piano.",
+      "interactiveHint": "Stargaze explores how a performer’s gaze can elicit different responses from the Disklavier on returning to the same star. In this study, brightness, colour, distance, angular size and the positions of neighbouring stars jointly influence the likelihood of each musical gesture, from a brief trill to a sequence of chords."
     },
     {
       "id": "tutor",

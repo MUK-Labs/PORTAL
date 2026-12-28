@@ -176,6 +176,30 @@ with tempfile.TemporaryDirectory() as temp:
             page.locator('#project-count').click()
             expect(page.locator('#projects-grid iframe')).to_have_count(0)
             expect(second.locator('.preview-toggle')).to_have_attribute('aria-expanded','false')
+        if 'pianorules' in IDS:
+            piano=page.locator('#tool-pianorules')
+            watch_demo=piano.get_by_role('button',name='Watch demo')
+            expect(page.locator('.watch-demo')).to_have_count(1)
+            expect(page.locator('#video-demo iframe')).to_have_count(0)
+            # Exercise the modal without requiring CI to contact YouTube.
+            page.route('https://www.youtube-nocookie.com/embed/**',lambda r:r.fulfill(content_type='text/html',body='<p>Video</p>'))
+            watch_demo.click()
+            dialog=page.get_by_role('dialog',name='PianoRules demo')
+            expect(dialog).to_be_visible()
+            video=next(e['youtubeDemo'] for e in ENTRIES if e['id']=='pianorules')
+            expect(dialog.locator('iframe')).to_have_attribute('src','https://www.youtube-nocookie.com/embed/'+video)
+            page.keyboard.press('Escape')
+            expect(page.locator('#video-demo iframe')).to_have_count(0)
+            expect(watch_demo).to_be_focused()
+            watch_demo.click()
+            dialog.get_by_role('button',name='Close demo').click()
+            expect(page.locator('#video-demo iframe')).to_have_count(0)
+            piano.locator('summary').click()
+            page.evaluate("navigator.clipboard.writeText=async link=>window.copied=link")
+            piano.locator('.tool-links .share-link').click()
+            expect(piano.locator('.share-status')).to_have_text('Copied')
+            assert page.evaluate('window.copied')==url+'#tool-pianorules'
+            piano.locator('summary').click()
         expect(page.locator('[aria-label="Filter by type"]')).to_have_count(0)
         page.locator('[data-filter="dance"]').click()
         def open_details(name):
@@ -309,7 +333,7 @@ with tempfile.TemporaryDirectory() as temp:
         # No mocked manifests, thumbnails or HTML in this integration check.
         context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='no-preference')
         page=context.new_page();watch(page)
-        page.add_init_script("if(/\\/((PianoRules|Klavier|Stargaze|sound2midi|VirtualFace|saltaR)\\/portal|local-preview\\/(pianorules|klavier))\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
+        page.add_init_script("if(/\\/((PianoRules|Klavier|Stargaze|sound2midi|VirtualFace|saltaR)\\/portal|local-preview\\/(pianorules|klavier|stargaze))\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
         page.goto(url)
         page.locator('.switcher a[href="#projects"]').click()
         expect(page.locator('.project-card[data-source="manifest"]')).to_have_count(COUNT,timeout=15000)
@@ -331,7 +355,7 @@ with tempfile.TemporaryDirectory() as temp:
             expect(card.get_by_role('button',name='Interactive',exact=True)).to_have_attribute('aria-expanded','false')
             expect(card.locator('.interactive-hint')).to_be_hidden()
             if not entry.get('platform') and metadata.get('project'):
-                expect(card.locator('.project-actions a.text-link')).to_have_text('Open details ↗')
+                expect(card.locator('.project-actions a.text-link')).to_have_text('Open resource ↗')
                 repository=metadata.get('repository')
                 if repository and repository!=metadata['project']:
                     source=card.locator('.tool-details a.repo-link').first
@@ -340,7 +364,8 @@ with tempfile.TemporaryDirectory() as temp:
                         expect(source).to_have_text('Repository ↗')
             page.goto(url+'#tool-'+name)
             expect(card).to_be_focused()
-            expect(card.locator('.share-link')).to_have_text('Copy tool link')
+            expect(card.locator('.tool-details .tool-links .share-link')).to_have_text('Copy tool link')
+            expect(card.locator('.project-actions .share-link')).to_have_count(0)
             expect(card.locator('.preview-toggle')).to_have_attribute('aria-expanded','true')
             frame=card.frame_locator('iframe')
             def pause_and_reopen():
@@ -435,19 +460,46 @@ with tempfile.TemporaryDirectory() as temp:
                 elif name=='stargaze':
                     assert card.locator('.project-actions a.text-link').get_attribute('href')==urljoin(entry['manifest'],metadata['project'])
                     assert frame.locator('body').evaluate('()=>window.__previewHardwareRequests')==0
-                    expect(frame.locator('header')).to_contain_text('SILENT SKETCH')
-                    # Pause through the real parent protocol, then use keyboard input.
+                    expect(frame.locator('header')).to_contain_text('Silent')
+                    star=frame.get_by_role('button',name='Merope · 23 Tau')
+                    star.hover()
+                    expect(frame.locator('#name')).to_have_text('Merope')
+                    expect(frame.locator('#size')).to_have_text('0.38 mas')
+                    expect(frame.locator('#mode')).to_have_text('F♯ Lydian')
+                    expect(frame.locator('#chance')).to_contain_text('% chance')
+                    expect(frame.locator('#cursor')).to_be_visible()
+                    expect(frame.locator('#piano .down').first).to_be_visible()
+                    assert frame.locator('#events .note').count()>=5
+                    assert frame.locator('#piano .used').count()>=2
+                    assert frame.locator('#relation').get_attribute('d')
+                    kind=frame.locator('#kind').inner_text()
+                    star.press('Enter')
+                    expect(frame.locator('#kind')).not_to_have_text(kind)
+                    expect(frame.locator('#name')).to_have_text('Merope')
+                    expect(frame.locator('#cursor')).to_be_hidden(timeout=5500)
+                    expect(frame.locator('#piano .down')).to_have_count(0)
+                    # Pausing keeps the static score and manual variations available.
                     pause_and_reopen()
-                    card.scroll_into_view_if_needed();page.wait_for_timeout(150)
-                    before=frame.locator('canvas').evaluate('(el)=>el.toDataURL()')
-                    page.wait_for_timeout(150)
-                    assert before==frame.locator('canvas').evaluate('(el)=>el.toDataURL()'),'Stargaze did not pause'
-                    control=frame.get_by_role('button',name='New sky')
-                    control.focus();page.keyboard.press('Enter')
-                    assert before!=frame.locator('canvas').evaluate('(el)=>el.toDataURL()'),'Stargaze keyboard control had no effect'
+                    field=frame.get_by_role('combobox',name='Star map')
+                    field.select_option('Orion')
+                    rigel=frame.get_by_role('button',name='Rigel · β Ori')
+                    rigel.hover()
+                    expect(frame.locator('#name')).to_have_text('Rigel')
+                    expect(frame.locator('#size')).to_have_text('2.72 mas')
+                    expect(frame.locator('#cursor')).to_be_hidden()
+                    assert not frame.locator('#trace').get_attribute('points')
+                    rigel.press('ArrowRight')
+                    expect(frame.locator('#name')).not_to_have_text('Rigel')
+                    response=frame.locator('#roll').get_attribute('aria-label')
                     assert frame.locator('body').evaluate('()=>window.__previewHardwareRequests')==0
                     page.set_viewport_size({'width':390,'height':844});card.scroll_into_view_if_needed();page.wait_for_timeout(150)
-                    assert frame.locator('body').evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
+                    expect(field).to_have_value('Orion')
+                    expect(frame.locator('#roll')).to_have_attribute('aria-label',response)
+                    field.select_option('Andromeda')
+                    frame.get_by_role('button',name='ν And').press('Enter')
+                    expect(frame.locator('#mode')).to_have_text('E♭ Ionian')
+                    assert frame.locator('#events .note').count()>=5
+                    assert frame.locator('body').evaluate('()=>document.documentElement.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight')
                     page.screenshot(path=str(OUTPUT/'stargaze-mobile-preview.png'),full_page=True)
                     page.set_viewport_size({'width':1440,'height':1000})
                 elif name in ('sound2midi','virtualface','salta'):
@@ -524,7 +576,7 @@ with tempfile.TemporaryDirectory() as temp:
         page.screenshot(path=str(OUTPUT/'mobile.png'),full_page=True)
         assert not errors,errors
         (OUTPUT/'summary.json').write_text(json.dumps({'passed':True,'project_ids':IDS,'count':COUNT,'page_errors':errors,
-            'checks':['public manifests and thumbnails','registry order and numbering','sandboxed previews','Stargaze keyboard and pause controls','sound2midi sensitivity and motion','VirtualFace pitch variants','SALTA multimodal timeline','desktop/mobile','opt-in microphone','filters and MUK events']},indent=2)+'\n')
+            'checks':['public manifests and thumbnails','registry order and numbering','sandboxed previews','Stargaze gaze mapping and keyboard controls','PianoRules video overlay and resource sharing','sound2midi sensitivity and motion','VirtualFace pitch variants','SALTA multimodal timeline','desktop/mobile','opt-in microphone','filters and MUK events']},indent=2)+'\n')
         context.close();browser.close()
     server.shutdown()
 print(f'PASS: {COUNT} project-owned cards in registry order {IDS}; sandboxed sketches; desktop/mobile; keyboard and motion controls; microphone opt-in/stop/denial; reduced motion; disabled storage; safe metadata; category filters and MUK events.')

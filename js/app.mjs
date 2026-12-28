@@ -46,13 +46,34 @@ function setupFullscreen() {
   }
   for(const button of [headerButton,stickyButton])button.addEventListener('click',toggle);
   document.addEventListener('keydown',event=>{
-    if(event.key==='Escape' && !event.defaultPrevented && active())toggle();
+    if(event.key==='Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]') && active())toggle();
   });
   for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,sync);
   for(const event of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(event,failed);
   sync();
 }
 setupFullscreen();
+const demo=$('#video-demo');
+const player=demo.querySelector('.demo-player');
+demo.querySelector('button').addEventListener('click',()=>demo.close());
+demo.addEventListener('click',event=>{if(event.target===demo)demo.close();});
+demo.addEventListener('close',()=>player.replaceChildren());
+window.addEventListener('pagehide',()=>demo.close());
+
+function showDemo(project){
+  const title=project.title+' demo';
+  $('#demo-title').textContent=title;
+  demo.querySelector('a').href='https://www.youtube.com/watch?v='+project.youtubeDemo;
+  const video=document.createElement('iframe');
+  video.title=title+' on YouTube';
+  video.referrerPolicy='strict-origin-when-cross-origin';
+  video.allowFullscreen=true;
+  video.allow="encrypted-media; picture-in-picture; camera 'none'; microphone 'none'; geolocation 'none'; midi 'none'";
+  video.src='https://www.youtube-nocookie.com/embed/'+project.youtubeDemo;
+  player.replaceChildren(video);
+  demo.showModal();
+}
+
 function notifyPreview() {
   if(!activePreview)return;
   const {frame,token}=activePreview;
@@ -180,13 +201,23 @@ function renderProjects() {
       details.append(credit);
     }
     const actions=element('div','project-actions');
-    const action=p.platform ? 'Open '+p.title : p.project ? 'Open details' : sourceLabel(p.repository);
+    const action=p.platform ? 'Open '+p.title : p.project ? 'Open resource' : sourceLabel(p.repository);
     actions.append(link(action+' ↗',p.project||p.repository));
-    if(!p.platform&&p.project&&p.repository&&p.repository!==p.project){
-      details.append(link(sourceLabel(p.repository)+' ↗',p.repository,'repo-link'));
+    if(p.youtubeDemo){
+      const watch=element('button','watch-demo','Watch demo');
+      watch.type='button';
+      watch.setAttribute('aria-haspopup','dialog');
+      watch.setAttribute('aria-controls',demo.id);
+      watch.addEventListener('click',()=>showDemo(p));
+      actions.append(watch);
     }
-    if(p.documentation)details.append(link('Documentation ↗',p.documentation,'repo-link'));
-    if(p.publication)details.append(link('Publication ↗',p.publication,'repo-link'));
+    const links=element('div','tool-links');
+    if(!p.platform&&p.project&&p.repository&&p.repository!==p.project){
+      links.append(link(sourceLabel(p.repository)+' ↗',p.repository,'repo-link'));
+    }
+    if(p.documentation)links.append(link('Documentation ↗',p.documentation,'repo-link'));
+    if(p.publication)links.append(link('Publication ↗',p.publication,'repo-link'));
+    details.append(links);
     if(p.embed){
       const button=element('button','preview-toggle','Interactive');
       button.type='button';
@@ -209,7 +240,7 @@ function renderProjects() {
       }
       actions.prepend(button);
     }
-    content.append(actions,details);card.append(visual,content);addShareLink(card,actions,'tool');grid.append(card);
+    content.append(actions,details);card.append(visual,content);addShareLink(card,links,'tool');grid.append(card);
   }
   if(!shown.length)message(grid,'More explorations to come.','No projects match this filter yet.');
   grid.setAttribute('aria-busy','false');
@@ -226,6 +257,7 @@ async function loadProjects(){
       const strings=value=>Array.isArray(value)?value.filter(item=>typeof item==='string'):[];
       const details={
         intro:typeof entry.intro==='string'?entry.intro:'',
+        youtubeDemo:typeof entry.youtubeDemo==='string' && /^[\w-]{11}$/.test(entry.youtubeDemo) ? entry.youtubeDemo : null,
         interactiveHint:typeof entry.interactiveHint==='string'?entry.interactiveHint:'',
         role:entry.role||'Collaborator',research:strings([].concat(entry.research)),collaborator:entry.collaborator,uses:strings(entry.uses),setup:typeof entry.setup==='string'?entry.setup:''};
       const manifest=safeURL(entry.manifest,registryURL);
