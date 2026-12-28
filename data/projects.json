@@ -101,7 +101,7 @@
         "driving-attention"
       ],
       "intro": "Explore the dramaturgy of stage lighting by mapping MIDI events to changes in colour, intensity and movement.",
-      "interactiveHint": "LightKeys translates MIDI notes and control messages into DMX lighting cues. A pianist’s trill can illuminate a silent partner, allowing artists to explore how a shift in visual attention shapes the audience’s anticipation of a musical entrance."
+      "interactiveHint": "LightKeys translates MIDI notes and control messages into DMX lighting cues. The root of a chord can determine the colour of the light, while a musical accent can draw the audience’s gaze to another performer in anticipation of their entrance."
     },
     {
       "id": "virtualface",

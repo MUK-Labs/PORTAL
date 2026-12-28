@@ -35,7 +35,7 @@ A project may also include a `portal/README.md` for maintenance notes. The centr
 - [Stargaze](https://github.com/MUK-Labs/Stargaze/tree/main/portal) explores how simulated gaze and stellar properties can shape a Disklavier phrase. The silent study shows the selected star, its neighbour, the probability of the gesture, a piano roll and a keyboard.
 - [Tutor](https://github.com/MUK-Labs/Tutor/tree/main/portal) follows a C-major phrase on the score, keyboard, feedback cube and three sliders. The history chart compares six simulated practice sessions. Tutor is based on an idea by Jura Margulis.
 - [sound2midi](https://github.com/MUK-Labs/sound2midi/tree/main/portal) shows how sensitivity affects the notes detected in a simulated phrase.
-- [LightKeys](https://github.com/MUK-Labs/LightKeys/tree/main/portal) compares chord colours and MIDI master brightness in a silent eight-lamp simulation.
+- [LightKeys](https://github.com/MUK-Labs/LightKeys/tree/main/portal) opens in Wander mode. The velocity of each MIDI attack shapes the speed and width of a beam moving across eight lamps. Beat chase brings in a second lamp on accents, and Full stage isolates the chord colours.
 - [VirtualFace](https://github.com/MUK-Labs/VirtualFace/tree/main/portal) lets visitors compare pitches from the Stamm manual with equal temperament. It appears under both Performance and Learning.
 - [SALTA](https://salta.mdw.ac.at/) is the mdw platform for multimodal capture, analysis and documentation. The [recorder repository](https://github.com/MUK-Labs/saltaR/tree/main/portal) supplies only the piano illustration and card assets. The registry’s `platform` object provides the application URL, project description and mdw profile.
 
@@ -93,6 +93,6 @@ Developed by [Adrián Artacho](https://muk.ac.at/studienangebot/lehrende/details
 
 ### Preview an unpublished project locally
 
-Run `npm run build -- --preview lightkeys ../../Artacho/LightKeys/portal` and serve `_site` on localhost. This copies only the three presentation files into the local build. Use `npm run build` to restore public URLs. Publish the LightKeys portal folder before deploying its registry entry.
+Run `npm run build -- --preview lightkeys ../../Labware/LightKeys/portal` and serve `_site` on localhost. This copies only the three presentation files into the local build. Use `npm run build` to restore public URLs. Publish the LightKeys portal folder before deploying its registry entry.
 
 Each tool’s Copy tool link button creates a URL such as `#tool-virtualface`. Opening it selects Tools & resources and opens the available preview.
