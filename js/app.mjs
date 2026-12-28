@@ -94,10 +94,22 @@ window.addEventListener('message',e=>{
     region.setAttribute('aria-busy','false');
   }
   if(e.data.type==='prl:resize'&&Number.isFinite(e.data.height))frame.style.height=`${Math.max(180,Math.min(520,e.data.height))}px`;
+  // Only the active VirtualFace designer can supply a controller fragment.
+  // The destination stays fixed and only a visitor can open the link.
+  const {layoutLink,projectURL}=activePreview;
+  if(layoutLink && e.data.type==='prl:controller'){
+    const snapshot=e.data.snapshot;
+    if(typeof snapshot!=='string'||!/^[A-Za-z0-9_-]{1,4096}$/.test(snapshot))return;
+    const target=new URL(projectURL);
+    target.hash='controller='+snapshot;
+    layoutLink.href=target.href;
+    if(!layoutLink.isConnected)activePreview.button.parentElement.append(layoutLink);
+  }
 });
 function closePreview() {
   if(!activePreview)return;
   const {region,visual,button,observer,timer}=activePreview;
+  activePreview.layoutLink?.remove();
   activePreview=null;
   observer.disconnect();
   clearTimeout(timer);
@@ -110,7 +122,7 @@ document.addEventListener('click',event=>{
   // A thumbnail can already be detached by the time its click reaches the document.
   const {region,visual,button}=activePreview;
   const path=event.composedPath();
-  if(path.includes(region) || path.includes(visual) || path.includes(button))return;
+  if(path.includes(region) || path.includes(visual) || path.includes(button) || path.includes(activePreview.layoutLink))return;
   closePreview();
   if(location.hash.startsWith('#tool-'))history.replaceState(null,'','#projects');
 });
@@ -143,6 +155,13 @@ function togglePreview(project, card, button, visual) {
     note.textContent='If the interactive view is blank, use the project link below.';
   },10000);
   activePreview={frame,region,visual,button,token,observer,note,timer};
+  if(project.id==='virtualface' && project.project){
+    const layoutLink=link('Play this layout ↗',project.project,'play-layout');
+    layoutLink.target='_blank';
+    layoutLink.rel='noopener noreferrer';
+    activePreview.layoutLink=layoutLink;
+    activePreview.projectURL=project.project;
+  }
   observer.observe(frame);
   frame.addEventListener('load',notifyPreview);
   region.append(frame,note);

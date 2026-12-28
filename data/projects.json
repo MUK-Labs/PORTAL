@@ -114,10 +114,8 @@
         "performer-interface",
         "interface-design"
       ],
-      "role": "Organ coordination at MUK",
-      "collaborator": "gerschlauer",
-      "intro": "Examine how alternative keyboard layouts for the enharmonic organ influence fingering, chord voicing and improvisation.",
-      "interactiveHint": "VirtualFace offers alternative keyboard layouts for playing an enharmonic organ via MIDI. By keeping the tuning constant, performers can investigate how the spatial arrangement of pitches favours particular chord voicings and melodic gestures."
+      "intro": "Design playing surfaces beyond the piano keyboard and investigate how the spatial organisation of pitch shapes musical thought and gesture.",
+      "interactiveHint": "VirtualFace lets musicians design a keyboard’s geometry and tuning independently. Placing C and G side by side turns a melodic leap into a small gesture. Drawing on Thor Magnusson’s concept of the instrument as an epistemic tool, we investigate how performers discover musical relationships through touch."
     },
     {
       "id": "salta",

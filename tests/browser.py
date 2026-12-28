@@ -1,7 +1,9 @@
 """Browser tests under /PORTAL/, real project endpoints and simulated microphone input.
 The registry determines project count/order; new entries receive generic live checks.
 """
+import base64
 import functools
+import gzip
 import http.server
 import json
 import os
@@ -333,7 +335,7 @@ with tempfile.TemporaryDirectory() as temp:
         # No mocked manifests, thumbnails or HTML in this integration check.
         context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='no-preference')
         page=context.new_page();watch(page)
-        page.add_init_script("if(/\\/((PianoRules|Klavier|Stargaze|Tutor|sound2midi|LightKeys|VirtualFace|saltaR)\\/portal|local-preview\\/(pianorules|klavier|stargaze|tutor|lightkeys))\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
+        page.add_init_script("if(/\\/((PianoRules|Klavier|Stargaze|Tutor|sound2midi|LightKeys|VirtualFace|saltaR)\\/portal|local-preview\\/(pianorules|klavier|stargaze|tutor|lightkeys|virtualface))\\//.test(location.pathname)){window.__previewHardwareRequests=0;navigator.requestMIDIAccess=()=>{window.__previewHardwareRequests++;throw Error('MIDI forbidden in preview')};if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__previewHardwareRequests++;throw Error('Media forbidden in preview')}}")
         page.goto(url)
         page.locator('.switcher a[href="#projects"]').click()
         expect(page.locator('.project-card[data-source="manifest"]')).to_have_count(COUNT,timeout=15000)
@@ -573,7 +575,8 @@ with tempfile.TemporaryDirectory() as temp:
                 elif name in ('sound2midi','virtualface','salta'):
                     card.locator('iframe').scroll_into_view_if_needed()
                     expect(frame.locator('main')).to_be_in_viewport(ratio=.99)
-                    expect(card.locator('.project-actions a.text-link')).to_have_attribute('href',entry.get('platform',{}).get('url',urljoin(entry['manifest'],'../')))
+                    resource=entry.get('platform',{}).get('url',urljoin(entry['manifest'],metadata.get('project','../')))
+                    expect(card.locator('.project-actions a.text-link')).to_have_attribute('href',resource)
                     expect(card.locator('.tool-details .repo-link',has_text='Documentation')).to_have_attribute('href',urljoin(entry['manifest'],metadata['documentation']))
                     if name=='sound2midi':
                         slider=frame.get_by_role('slider')
@@ -591,11 +594,41 @@ with tempfile.TemporaryDirectory() as temp:
                         expect(frame.locator('body')).to_have_attribute('data-running','true')
                         expect(cursor).to_have_css('animation-play-state','running')
                     elif name=='virtualface':
-                        frame.get_by_role('button',name='E 5/4',exact=True).press('Enter')
-                        expect(frame.locator('#offset')).to_have_text('-13.7 cents')
-                        frame.get_by_role('button',name='G 3/2',exact=True).press('Enter')
-                        expect(frame.locator('#pitch')).to_have_text('G4 · 392.44 Hz')
-                        expect(frame.locator('#offset')).to_have_text('+2.0 cents')
+                        layout=frame.locator('#layout')
+                        expect(frame.locator('.pad')).to_have_count(8)
+                        expect(frame.locator('#play')).to_have_text('Pause')
+                        frame.locator('#play').click()
+                        link=card.locator('.play-layout')
+                        expect(link).to_be_visible()
+                        expect(link).to_have_attribute('target','_blank')
+                        initial=link.get_attribute('href')
+                        expect(frame.locator('#distance')).to_have_text('Path · 13.7 key widths')
+                        layout.select_option('phrase')
+                        expect(frame.locator('#distance')).to_have_text('Path · 6.1 key widths')
+                        expect(link).not_to_have_attribute('href',initial)
+                        key=frame.get_by_role('button',name='G4',exact=True)
+                        key.press('ArrowLeft')
+                        expect(layout).to_have_value('custom')
+                        expect(frame.locator('#info')).to_contain_text('3/2')
+                        moved=key.get_attribute('style')
+                        layout.select_option('scale')
+                        layout.select_option('custom')
+                        expect(key).to_have_attribute('style',moved)
+                        before=link.get_attribute('href')
+                        frame.locator('#tuning').select_option('19')
+                        expect(key).to_have_attribute('style',moved)
+                        expect(link).not_to_have_attribute('href',before)
+                        href=link.get_attribute('href')
+                        assert href.startswith(resource+'#controller=')
+                        encoded=href.split('#controller=')[1]
+                        keys=json.loads(gzip.decompress(base64.urlsafe_b64decode(encoded+'===')))['keys']
+                        assert len(keys)==8 and keys[4]['x']==126
+                        assert abs(keys[4]['ratio']-2**(11/19))<1e-10
+                        pause_and_reopen()
+                        expect(frame.locator('#play')).to_have_text('Next')
+                        expect(frame.locator('.now b')).to_have_text('C4')
+                        frame.locator('#play').press('Enter')
+                        expect(frame.locator('.now b')).to_have_text('G4')
                     elif name=='salta':
                         slider=frame.get_by_role('slider',name='Time in take')
                         slider.press('Home')
@@ -635,7 +668,9 @@ with tempfile.TemporaryDirectory() as temp:
                 expect(card.locator('.project-visual img')).to_be_visible()
                 expect(card.locator('.project-visual img')).to_have_attribute('src',urljoin(entry['manifest'],metadata['preview']))
             expect(card.locator('.preview-toggle')).to_have_attribute('aria-expanded','false')
-            if name in ('tesserakt','stargaze','tutor','lightkeys'):
+            if name=='virtualface':
+                expect(card.locator('.play-layout')).to_have_count(0)
+            if name in ('tesserakt','stargaze','tutor','lightkeys','virtualface'):
                 page.get_by_role('button',name='Enable generative graphics',exact=True).click()
         page.locator('.site-header').scroll_into_view_if_needed();page.wait_for_timeout(100)
         page.screenshot(path=str(OUTPUT/'desktop.png'),full_page=True)
@@ -644,7 +679,7 @@ with tempfile.TemporaryDirectory() as temp:
         page.screenshot(path=str(OUTPUT/'mobile.png'),full_page=True)
         assert not errors,errors
         (OUTPUT/'summary.json').write_text(json.dumps({'passed':True,'project_ids':IDS,'count':COUNT,'page_errors':errors,
-            'checks':['public manifests and thumbnails','registry order and numbering','sandboxed previews','Stargaze gaze mapping and keyboard controls','Tutor trace and session review','LightKeys MIDI dynamics and lamp movement','PianoRules video overlay and resource sharing','sound2midi sensitivity and motion','VirtualFace pitch variants','SALTA multimodal timeline','desktop/mobile','opt-in microphone','filters and MUK events']},indent=2)+'\n')
+            'checks':['public manifests and thumbnails','registry order and numbering','sandboxed previews','Stargaze gaze mapping and keyboard controls','Tutor trace and session review','LightKeys MIDI dynamics and lamp movement','PianoRules video overlay and resource sharing','sound2midi sensitivity and motion','VirtualFace keyboard design and controller links','SALTA multimodal timeline','desktop/mobile','opt-in microphone','filters and MUK events']},indent=2)+'\n')
         context.close();browser.close()
     server.shutdown()
 print(f'PASS: {COUNT} project-owned cards in registry order {IDS}; sandboxed sketches; desktop/mobile; keyboard and motion controls; microphone opt-in/stop/denial; reduced motion; disabled storage; safe metadata; category filters and MUK events.')
