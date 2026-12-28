@@ -73,7 +73,7 @@
       "role": "Pedagogical approach",
       "collaborator": "margulis",
       "intro": "Use visual feedback in piano practice to compare keystroke timing, velocity and duration with a reference performance.",
-      "interactiveHint": "Tutor compares a pianist’s keystrokes with a reference performance in terms of timing, dynamics and duration. A student working on legato can distinguish an early release of one key from a delayed attack on the next."
+      "interactiveHint": "Tutor traces differences in timing, dynamics and key duration as a pianist practises a passage against a reference performance. Comparing recorded sessions can reveal how a student develops legato through finer coordination of each key release with the following attack."
     },
     {
       "id": "sound2midi",
